@@ -52,12 +52,12 @@
         </Grid.RowDefinitions>
 
         <!-- Header (also used as the custom draggable title bar) -->
-        <StackPanel x:Name="HeaderPanel" Grid.Row="0" Padding="28,40,28,6" Spacing="4">
-            <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextBlockStyle}" Text="Magic Trackpad" TextWrapping="Wrap"/>
+        <StackPanel x:Name="HeaderPanel" Grid.Row="0" Padding="24,30,24,0" Spacing="4">
+            <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextBlockStyle}" FontSize="24" Text="Magic Trackpad" TextWrapping="Wrap"/>
         </StackPanel>
 
         <!-- Settings -->
-        <Grid x:Name="SettingsBody" Grid.Row="1" Padding="28,0" RowSpacing="8">
+        <Grid x:Name="SettingsBody" Grid.Row="1" Padding="24,0" RowSpacing="4">
           <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
           <Grid>
           <SelectorBar x:Name="Pages" SelectionChanged="PageChanged" Margin="-12,0,0,0">
@@ -77,35 +77,25 @@
         <ScrollViewer x:Name="TrackpadPage" Grid.Row="1" Padding="0,2,0,10" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
             <StackPanel Spacing="8">
 
-                <!-- Battery -->
-                <Border Style="{StaticResource CardStyle}">
-                    <StackPanel Spacing="12">
-                        <StackPanel Orientation="Horizontal" Spacing="12">
-                            <Border Style="{StaticResource SettingsIconTileStyle}">
-                                <FontIcon x:Name="BatteryIcon" Glyph="" FontFamily="Segoe MDL2 Assets" FontSize="28" Foreground="{ThemeResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <TextBlock x:Name="BatteryTitle" Margin="0" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center" Text="Battery" TextWrapping="Wrap"/>
-                        </StackPanel>
-
-                        <Grid ColumnSpacing="16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Spacing="8" VerticalAlignment="Center">
-                                <ProgressBar x:Name="BatteryProgressBar" Height="16" Maximum="100" Minimum="0" Value="0"/>
-                                <TextBlock x:Name="BatteryStatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}"/>
+                <!-- Compact battery summary -->
+                <Border Style="{StaticResource CardStyle}" Padding="16,12">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <FontIcon x:Name="BatteryIcon" Glyph="&#xF608;" FontFamily="Segoe MDL2 Assets" FontSize="22" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock x:Name="BatteryTitle" Style="{StaticResource CardTitleStyle}" Margin="0" Text="Battery" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="BatteryStatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"/>
                             </StackPanel>
-
-                            <Button x:Name="UpdateBatteryButton" Grid.Column="1" VerticalAlignment="Center" Click="UpdateBatteryButton_Click" Content="Update Battery"/>
+                            <Button x:Name="UpdateBatteryButton" Grid.Column="2" VerticalAlignment="Center" Click="UpdateBatteryButton_Click" Content="Refresh"/>
                         </Grid>
+                        <ProgressBar x:Name="BatteryProgressBar" Height="4" Maximum="100" Minimum="0" Value="0"/>
                     </StackPanel>
                 </Border>
 
                 <local:SectionExpander x:Name="ClickSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
                         <Expander.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,8,0,8">
+                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,0,0,0">
                                 <Border Style="{StaticResource SettingsIconTileStyle}">
                                     <FontIcon Glyph="" FontSize="20" FontFamily="Segoe MDL2 Assets"/></Border>
                                 <TextBlock x:Name="ClickFeedbackTitle" Margin="0" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center" Text="MacOS click options" TextWrapping="Wrap"/>
@@ -170,7 +160,7 @@
 
                 <local:SectionExpander x:Name="LiftSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
                         <Expander.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,8,0,8">
+                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,0,0,0">
                                 <Border Style="{StaticResource SettingsIconTileStyle}">
                                     <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
                                 </Border>
@@ -197,7 +187,7 @@
 
                 <local:SectionExpander x:Name="TouchSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
                         <Expander.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,8,0,8">
+                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,0,0,0">
                                 <Border Style="{StaticResource SettingsIconTileStyle}">
                                     <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
                                 </Border>
@@ -338,7 +328,7 @@
           </StackPanel></ScrollViewer>
         </Grid>
 
-        <Grid x:Name="ChangelogPage" Grid.Row="1" Grid.RowSpan="2" Padding="28,8,28,20" RowSpacing="16" Visibility="Collapsed">
+        <Grid x:Name="ChangelogPage" Grid.Row="1" Grid.RowSpan="2" Padding="24,8,24,12" RowSpacing="16" Visibility="Collapsed">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
             <StackPanel Orientation="Horizontal" Spacing="12">
                 <Button x:Name="ChangelogBack" Style="{StaticResource SubtleButtonStyle}" Click="CloseChangelog_Click">
@@ -365,7 +355,7 @@
         </Grid>
 
         <!-- Footer actions -->
-        <Grid x:Name="SettingsFooter" Grid.Row="2" SizeChanged="Footer_SizeChanged" Padding="28,8,28,20" ColumnSpacing="8">
+        <Grid x:Name="SettingsFooter" Grid.Row="2" SizeChanged="Footer_SizeChanged" Padding="24,8,24,12" ColumnSpacing="8">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>

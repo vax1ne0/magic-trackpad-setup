@@ -53,9 +53,12 @@ namespace AmtPtpControlPanel.WinUI3
                 Microsoft.UI.Windowing.DisplayAreaFallback.Primary);
             var area = display.WorkArea;
             double scale = GetDpiForWindow(WinRT.Interop.WindowNative.GetWindowHandle(window)) / 96.0;
-            window.AppWindow.Resize(new Windows.Graphics.SizeInt32(
-                System.Math.Min((int)Math.Round(900 * scale), area.Width),
-                System.Math.Min((int)Math.Round(720 * scale), area.Height)));
+            int width = Math.Min((int)Math.Round(900 * scale), area.Width);
+            int height = Math.Min((int)Math.Round(600 * scale), area.Height);
+            window.AppWindow.MoveAndResize(new Windows.Graphics.RectInt32(
+                area.X + (area.Width - width) / 2,
+                area.Y + (area.Height - height) / 2,
+                width, height));
 
             _window = window;
             var queue=window.DispatcherQueue;

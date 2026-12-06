@@ -60,6 +60,8 @@ public sealed class SectionExpander : Expander
         contentClip=GetTemplateChild("ExpanderContentClip") as Border;
         header = GetTemplateChild("ExpanderHeader") as ToggleButton;
         if (header == null) return;
+        header.MinHeight = 48;
+        header.Padding = new Thickness(16, 6, 16, 6);
         header.PointerEntered += OnHeaderEntered;
         header.PointerExited += OnHeaderExited;
     }
