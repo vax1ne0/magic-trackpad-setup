@@ -167,6 +167,14 @@ internal sealed class PointerParking : InputPopup
         ClipCursor(new Rect{Left=p.X,Top=p.Y,Right=p.X+1,Bottom=p.Y+1});
     }
     public bool Active {get; private set;}
+    void MaintainPointerControl()
+    {
+        if (!Active || !GetCursorPos(out var pt)) return;
+        var bounds = new Rect { Left=pt.X, Top=pt.Y, Right=pt.X+1, Bottom=pt.Y+1 };
+        if (GetClipCursor(out var current) && !current.Equals(bounds))
+            ClipCursor(in bounds);
+        if (!pointing) HideCursor();
+    }
     public bool Engage()
     {
         if(Active) return true;
@@ -179,6 +187,7 @@ internal sealed class PointerParking : InputPopup
            SetWindowPos(handle,-1,pt.X,pt.Y,1,1,0x50) && ClipCursor(in bounds))
         {
             Active=true;
+            SetTimer(handle,3,50,0);
             HideCursor();
             return true;
         }
@@ -191,7 +200,7 @@ internal sealed class PointerParking : InputPopup
         if(!Active) return;
         SetLeftButton(false);
         Active=pointing=false;
-        KillTimer(handle,1);KillTimer(handle,2);
+        KillTimer(handle,1);KillTimer(handle,2);KillTimer(handle,3);
         ReleaseClip(0);
         RestoreCursor();
         ShowWindow(handle,0);
@@ -202,6 +211,11 @@ internal sealed class PointerParking : InputPopup
         if(m is 0x245 or 0x246 or 0x247 or 0x249 or 0x24A or 0x24E or 0x24F)return 0;
         if(m==0x84)return 1;
         if(m==0x20){SetCursor(pointing?LoadCursorW(0,32512):0);return 1;}
+        if (m==0x113 && a==3)
+        {
+            MaintainPointerControl();
+            return 0;
+        }
         if(m==0x113 && (a==1 || a==2))
         {
             KillTimer(w,(nuint)a);

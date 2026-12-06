@@ -73,6 +73,8 @@ public sealed partial class MainWindow
             if(parking?.Active==true)parking.SetPointing(active,tap);
         };
         surface.Emit=EmitInput;
+        surface.EmitGesture = action => MediaFeedback.Text = keyOutput.SendGesture(action)
+            ? GestureActionLabel(action) : T("InputError.Windows declined key input", "Windows declined key input");
         surface.RepeatChanged = SetRepeat;
         repeatTimer.Tick += (_, _) =>
         {
@@ -122,10 +124,13 @@ public sealed partial class MainWindow
     void InitializeGestureRows()
     {
         GestureRows.Children.Clear();
-        string[] actions = ["Nothing", "Play / pause", "Previous track", "Next track", "Volume up", "Volume down"];
+        string[] actions = ["Nothing", .. KeyOutput.GestureShortcuts.Keys];
         foreach (var gesture in Enum.GetValues<Surface.Gesture>())
         {
-            string label = gesture == Surface.Gesture.Tap ? "Tap" : "Swipe " + gesture.ToString().ToLowerInvariant();
+            string label = gesture switch {
+                Surface.Gesture.Tap => "Tap", Surface.Gesture.PinchIn => "Pinch in",
+                Surface.Gesture.PinchOut => "Pinch out", _ => "Swipe " + gesture.ToString().ToLowerInvariant()
+            };
             label=T("Gesture."+gesture,label);
             string preference = "FiveFinger" + gesture;
             string saved = AppPreferences.ReadText(preference, surface.Actions[gesture]);
@@ -437,10 +442,8 @@ public sealed partial class MainWindow
 
     void EmitInput(string name)
     {
-        bool media=name is "Play / pause" or "Previous track" or "Next track" or "Volume up" or "Volume down";
-        if(!media && KeyboardSelected && GetForegroundWindow()==inputWindow)Practice.Focus(FocusState.Programmatic);
+        if(KeyboardSelected && GetForegroundWindow()==inputWindow)Practice.Focus(FocusState.Programmatic);
         string result=keyOutput.Send(name,StickerKey.ModifierCode(surface.ModifierContact?.Name));
-        if(media)MediaFeedback.Text=result==name ? GestureActionLabel(name) : T("InputError."+result,result);
-        else if(result is "Windows declined key input" or "Unknown key")ShowKeyboardError(result);
+        if(result is "Windows declined key input" or "Unknown key")ShowKeyboardError(result);
     }
 }

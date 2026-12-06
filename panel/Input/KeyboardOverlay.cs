@@ -8,6 +8,8 @@ internal sealed class KeyboardOverlay : InputPopup
     readonly List<StickerKey> keys;
     int width, height, gripSize;
     nint monitor;
+    double displayDpi;
+    const int DisplayRefreshTimer = 5;
     int scalePercent;
     Rect workArea;
     int Gap => Math.Max(1,gripSize/5);
@@ -47,6 +49,10 @@ internal sealed class KeyboardOverlay : InputPopup
     [DllImport("user32")] static extern bool SetLayeredWindowAttributes(nint hwnd,uint color,byte alpha,uint flags);
     [DllImport("user32")] static extern bool InvalidateRect(nint hwnd,nint rect,bool erase);
     [DllImport("user32")] static extern bool ValidateRect(nint hwnd,nint rect);
+    [DllImport("gdi32")] static extern nint CreateCompatibleDC(nint dc);
+    [DllImport("gdi32")] static extern nint CreateCompatibleBitmap(nint dc, int width, int height);
+    [DllImport("gdi32")] static extern bool DeleteDC(nint dc);
+    [DllImport("gdi32")] static extern bool BitBlt(nint target, int x, int y, int width, int height, nint source, int sx, int sy, uint operation);
     [DllImport("user32")] static extern nint GetDC(nint hwnd);
     [DllImport("user32")] static extern int ReleaseDC(nint hwnd,nint dc);
     [DllImport("user32")] static extern int FillRect(nint dc,in Rect rect,nint brush);
@@ -61,6 +67,7 @@ internal sealed class KeyboardOverlay : InputPopup
     [DllImport("user32")] static extern bool ScreenToClient(nint hwnd,ref Point point);
 
     [DllImport("user32")] static extern nint MonitorFromPoint(Point point,uint flags);
+    [DllImport("user32")] static extern nint MonitorFromWindow(nint window, uint flags);
     [DllImport("shcore")] static extern int GetDpiForMonitor(nint monitor,int type,out uint x,out uint y);
     [StructLayout(LayoutKind.Sequential)] struct MonitorInfo
     {
@@ -73,13 +80,18 @@ internal sealed class KeyboardOverlay : InputPopup
     [DllImport("gdi32")] static extern int CombineRgn(nint target,nint first,nint second,int mode);
     [DllImport("user32")] static extern int SetWindowRgn(nint hwnd,nint region,bool redraw);
 
+    double EffectiveDpi(nint display)
+    {
+        const int effectiveDpi = 0; // Includes the Windows Scale setting for this monitor.
+        return GetDpiForMonitor(display, effectiveDpi, out uint dpi, out _) == 0 && dpi > 0
+            ? dpi : 96 * fallbackScale;
+    }
+
     void SizeForDisplay(nint display,int availableWidth,int availableHeight)
     {
         monitor=display;
-        const int rawDpi=2;
-        double dpi=GetDpiForMonitor(display,rawDpi,out uint reported,out _)==0 && reported>0
-            ? reported : 96*fallbackScale;
-        double pixelsPerMm=Math.Min(dpi/25.4*scalePercent/100,Math.Min(availableWidth/Surface.WidthMm,availableHeight/(Surface.DepthMm+10)));
+        displayDpi=EffectiveDpi(display);
+        double pixelsPerMm=Math.Min(displayDpi/25.4*scalePercent/100,Math.Min(availableWidth/Surface.WidthMm,availableHeight/(Surface.DepthMm+10)));
         width=Math.Max(1,(int)Math.Round(Surface.WidthMm*pixelsPerMm));
         height=Math.Max(1,(int)Math.Round(Surface.DepthMm*pixelsPerMm));
         gripSize=Math.Max(1,(int)Math.Round(8*pixelsPerMm));
@@ -176,8 +188,17 @@ internal sealed class KeyboardOverlay : InputPopup
         SetTransparency(transparency);
         if(scalePercent==newScale)return;
         scalePercent=newScale;
-        GetWindowRect(handle,out var bounds);
-        SizeForDisplay(monitor,workArea.Right-workArea.Left,workArea.Bottom-workArea.Top);
+        ResizeOnCurrentDisplay(true);
+    }
+
+    void ResizeOnCurrentDisplay(bool force = false)
+    {
+        nint display = MonitorFromWindow(handle, 2);
+        var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+        if (!GetMonitorInfo(display, ref info) || !GetWindowRect(handle, out var bounds)) return;
+        if (!force && monitor == display && displayDpi == EffectiveDpi(display) && workArea.Equals(info.Work)) return;
+        workArea = info.Work;
+        SizeForDisplay(display,workArea.Right-workArea.Left,workArea.Bottom-workArea.Top);
         int x=Math.Clamp(bounds.Left,workArea.Left,workArea.Right-width);
         int y=Math.Clamp(bounds.Top,workArea.Top,workArea.Bottom-WindowHeight);
         SetWindowPos(handle,0,x,y,width,WindowHeight,0x14);
@@ -221,6 +242,7 @@ internal sealed class KeyboardOverlay : InputPopup
         shown=visible;
         if(visible)
         {
+            ResizeOnCurrentDisplay();
             RefreshLegends();
             SetTimer(handle,LegendTimer,150,0);
         }
@@ -256,6 +278,17 @@ internal sealed class KeyboardOverlay : InputPopup
     }
     protected override nint Message(nint w,uint m,nint a,nint b)
     {
+        if (m is 0x02E0 or 0x007E or 0x001A) // WM_DPICHANGED, WM_DISPLAYCHANGE, WM_SETTINGCHANGE
+        {
+            // Recheck after Windows has finished moving the window or changing the work area.
+            SetTimer(w, DisplayRefreshTimer, 1, 0);
+        }
+        if (m == 0x113 && a == DisplayRefreshTimer)
+        {
+            KillTimer(w, DisplayRefreshTimer);
+            ResizeOnCurrentDisplay();
+            return 0;
+        }
         if(m==0x113 && a==LegendTimer)
         {
             RefreshLegends();
@@ -334,7 +367,29 @@ internal sealed class KeyboardOverlay : InputPopup
         if(m==0x0F)
         {
             var dc=GetDC(w);
-            try{Paint(dc);}finally{ReleaseDC(w,dc);ValidateRect(w,0);}
+            var buffer = CreateCompatibleDC(dc);
+            var bitmap = CreateCompatibleBitmap(dc, width, WindowHeight);
+            if (buffer == 0 || bitmap == 0)
+            {
+                if (buffer != 0) DeleteDC(buffer);
+                if (bitmap != 0) DeleteObject(bitmap);
+                try { Paint(dc); } finally { ReleaseDC(w,dc); ValidateRect(w,0); }
+                return 0;
+            }
+            var previous = SelectObject(buffer, bitmap);
+            try
+            {
+                Paint(buffer);
+                BitBlt(dc,0,0,width,WindowHeight,buffer,0,0,0x00CC0020);
+            }
+            finally
+            {
+                SelectObject(buffer,previous);
+                DeleteObject(bitmap);
+                DeleteDC(buffer);
+                ReleaseDC(w,dc);
+                ValidateRect(w,0);
+            }
             return 0;
         }
         return base.Message(w,m,a,b);

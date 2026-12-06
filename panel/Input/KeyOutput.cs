@@ -16,16 +16,35 @@ internal sealed class KeyOutput
     readonly List<byte> modifiers=new List<byte>();
     readonly Dictionary<string,byte> special=new Dictionary<string,byte> {
         {"Win",91},{"Esc",27},{"Backspace",8},{"Enter",13},{"Tab",9},{"Space",32},{"Caps",20},{"Home",36},{"End",35},
-        {"PgUp",33},{"PgDn",34},{"Delete",46},{"Left",37},{"Up",38},{"Right",39},{"Down",40},
-        {"Play / pause",179},{"Next track",176},{"Previous track",177},{"Volume up",175},{"Volume down",174}
+        {"PgUp",33},{"PgDn",34},{"Delete",46},{"Left",37},{"Up",38},{"Right",39},{"Down",40}
     };
+    // The final key in each shortcut is released first.
+    public static readonly IReadOnlyDictionary<string,byte[]> GestureShortcuts = new Dictionary<string,byte[]> {
+        {"Play / pause",[179]}, {"Previous track",[177]}, {"Next track",[176]},
+        {"Volume up",[175]}, {"Volume down",[174]}, {"Mute / unmute",[173]},
+        {"Zoom in",[17,107]}, {"Zoom out",[17,109]}, {"Reset zoom",[17,48]},
+        {"Go back",[166]}, {"Go forward",[167]}, {"Task view",[91,9]},
+        {"Show desktop",[91,68]}, {"Switch apps",[18,9]}
+    };
+
+    public bool SendGesture(string action)
+    {
+        var keys = GestureShortcuts[action];
+        var strokes = new Stroke[keys.Length * 2];
+        for (int i = 0; i < keys.Length; i++)
+        {
+            strokes[i] = Key(keys[i], false);
+            strokes[strokes.Length - 1 - i] = Key(keys[i], true);
+        }
+        return SendInput((uint)strokes.Length, strokes, Marshal.SizeOf<Stroke>()) == strokes.Length;
+    }
     Stroke[] repeatInput = Array.Empty<Stroke>();
     public bool CanRepeat => repeatInput.Length > 0;
     public bool Repeat() => CanRepeat && SendInput((uint)repeatInput.Length, repeatInput, Marshal.SizeOf<Stroke>()) == repeatInput.Length;
     public void Reset(){modifiers.Clear();repeatInput=Array.Empty<Stroke>();}
     static Stroke Key(byte vk,bool up)
     {
-        bool extended=(vk>=33 && vk<=40)||vk==46||vk==91||vk>=174;
+        bool extended=(vk>=33 && vk<=40)||vk==46||vk==91||(vk>=166 && vk<=179);
         return new Stroke{type=1,vk=vk,flags=(uint)((up?2:0)|(extended?1:0))};
     }
     public string Send(string name,byte heldModifier=0)
@@ -39,10 +58,9 @@ internal sealed class KeyOutput
         }
         var strokes=new List<Stroke>();
         byte vk;
-        bool media=special.TryGetValue(name,out vk)&&vk>=174;
-        var active=media?new List<byte>():new List<byte>(modifiers);
-        if(!media)modifiers.Clear();
-        if(!media && heldModifier!=0 && !active.Contains(heldModifier))active.Add(heldModifier);
+        var active=new List<byte>(modifiers);
+        modifiers.Clear();
+        if(heldModifier!=0 && !active.Contains(heldModifier))active.Add(heldModifier);
         bool shift=active.Contains(16);
         if(name.Length==1 && !active.Exists(m=>m!=16))
         {
@@ -75,7 +93,7 @@ internal sealed class KeyOutput
         var input=strokes.ToArray();
         if (SendInput((uint)input.Length,input,Marshal.SizeOf<Stroke>()) != input.Length)
             return "Windows declined key input";
-        if (!media && name is not ("Caps" or "Win")) repeatInput = input;
+        if (name is not ("Caps" or "Win")) repeatInput = input;
         return name;
     }
 }

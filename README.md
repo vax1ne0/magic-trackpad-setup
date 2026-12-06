@@ -39,7 +39,7 @@ If you prefer a physical guide, print the [A4 keyboard template](docs/trackpad-k
 
 ## Five-finger gestures
 
-Open **Trackpad → Extra gestures** and enable **Five-finger gestures**. By default, tap with five fingers to play or pause, swipe left or right to change tracks, and slide up or down to adjust volume. A longer vertical slide changes the volume further. Each gesture has its own action picker, including **Nothing**. Gestures work while another app has focus as long as the control panel stays open.
+Open **Trackpad → Extra gestures** and enable **Five-finger gestures**. By default, tap with five fingers to play or pause, swipe left or right to change tracks, and slide up or down to adjust volume. A longer vertical slide changes the volume further. Bring five fingertips together to zoom out, or spread them apart to zoom in. Each pinch triggers one zoom step in apps that support keyboard zoom. You can assign any gesture to mute, navigate back or forward, switch apps, open Task View, show the desktop, or do nothing. Gestures work while another app has focus as long as the control panel stays open.
 
 ## Features
 

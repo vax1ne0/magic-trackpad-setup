@@ -149,20 +149,49 @@ internal sealed class Surface
     bool button, clicked, invalid, moved, gestureDone, modeDone;
     long began;
     PointF fiveStart;
+    readonly Dictionary<uint,PointF> pinchStart = new(5);
+    readonly (uint Id, PointF Position)[] contacts = new (uint, PointF)[5];
+    public Action<string> EmitGesture;
+
+    // A majority of the ten finger pairs must converge or diverge together.
+    // Translation leaves these distances unchanged, even if the HID slots reorder.
+    Gesture? DetectPinch(float drift)
+    {
+        int closer = 0, farther = 0;
+        float threshold = Math.Max(8f, drift);
+        for (int i = 0; i < contacts.Length; i++)
+        {
+            var a = contacts[i];
+            for (int j = 0; j < i; j++)
+            {
+                var b = contacts[j];
+                float change = Distance(a.Position, b.Position) - Distance(pinchStart[a.Id], pinchStart[b.Id]);
+                if (change >= threshold) farther++;
+                else if (change <= -threshold) closer++;
+            }
+        }
+        if (farther >= 6) return Gesture.PinchOut;
+        if (closer >= 6) return Gesture.PinchIn;
+        return null;
+    }
+
+    static float Distance(PointF a, PointF b) =>
+        MathF.Sqrt((a.X-b.X)*(a.X-b.X) + (a.Y-b.Y)*(a.Y-b.Y));
     const float VolumeStartMm = 12, VolumeStepMm = 10;
     float volumeAnchorY;
     bool adjustingVolume;
-    public enum Gesture { Tap, Up, Down, Left, Right }
+    public enum Gesture { Tap, Up, Down, Left, Right, PinchIn, PinchOut }
     public readonly Dictionary<Gesture,string> Actions = new()
     {
         [Gesture.Tap]="Play / pause", [Gesture.Up]="Volume up", [Gesture.Down]="Volume down",
-        [Gesture.Left]="Previous track", [Gesture.Right]="Next track"
+        [Gesture.Left]="Previous track", [Gesture.Right]="Next track",
+        [Gesture.PinchIn]="Zoom out", [Gesture.PinchOut]="Zoom in"
     };
 
     void RunGesture(Gesture gesture)
     {
         var action = Actions[gesture];
-        if (action != "Nothing") Emit(action);
+        if (action != "Nothing") EmitGesture(action);
     }
 
     void ContinueVolume(float y)
@@ -222,6 +251,7 @@ internal sealed class Surface
             int pressure=BitConverter.ToUInt16(data,p+13);
             if(pressure>strongest){second=strongest;strongest=pressure;candidate=hit;}
             else second=Math.Max(second,pressure);
+            contacts[count]=(id,pt);
             count++; xsum+=x;ysum+=y;
         }
         UpdateEdge(count,xsum,ysum);
@@ -392,6 +422,9 @@ internal sealed class Surface
         Hover=chord || count==1 || strongest>second?candidate:null;
         if(count==5 && peak<5)
         {
+            pinchStart.Clear();
+            foreach (var contact in contacts) pinchStart[contact.Id] = contact.Position;
+            if (pinchStart.Count != 5) invalid = true;
             fiveStart=new PointF(xsum/5,ysum/5);
             if(allowGestures && !invalid && GuardFourFingerSwipe!=null) GuardFourFingerSwipe(true);
         }
@@ -407,7 +440,9 @@ internal sealed class Surface
         if(allowGestures && count==5 && origin.Count==5)
         {
             float dx=xsum/5-fiveStart.X,dy=ysum/5-fiveStart.Y;
-            if(Math.Abs(dx)>=12 && Math.Abs(dx)>1.4*Math.Abs(dy)){gestureDone=true;RunGesture(dx>0?Gesture.Right:Gesture.Left);}
+            var pinch = DetectPinch(MathF.Sqrt(dx*dx + dy*dy));
+            if (pinch.HasValue) { gestureDone=true; RunGesture(pinch.Value); }
+            else if(Math.Abs(dx)>=12 && Math.Abs(dx)>1.4*Math.Abs(dy)){gestureDone=true;RunGesture(dx>0?Gesture.Right:Gesture.Left);}
             else if(Math.Abs(dy)>=VolumeStartMm && Math.Abs(dy)>1.4*Math.Abs(dx))
             {
                 gestureDone=true;

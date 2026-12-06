@@ -73,6 +73,17 @@
   </Language>
 
   <Language id="ar">
+    <String id="Gesture.PinchIn">ضمّ الأصابع</String>
+    <String id="Gesture.PinchOut">باعد بين الأصابع</String>
+    <String id="Gesture.Action.Zoom in">تكبير</String>
+    <String id="Gesture.Action.Zoom out">تصغير</String>
+    <String id="Gesture.Action.Reset zoom">إعادة ضبط التكبير</String>
+    <String id="Gesture.Action.Go back">رجوع</String>
+    <String id="Gesture.Action.Go forward">تقدّم</String>
+    <String id="Gesture.Action.Mute / unmute">كتم الصوت أو إلغاء كتمه</String>
+    <String id="Gesture.Action.Task view">عرض المهام</String>
+    <String id="Gesture.Action.Show desktop">إظهار سطح المكتب</String>
+    <String id="Gesture.Action.Switch apps">التبديل بين التطبيقات</String>
     <String id="Update.Notes.1.7.13">بدّل لغة الإدخال في Windows إلى العربية لعرض الأحرف العربية والكتابة بها على لوحة المفاتيح العائمة.&#10;افتح سجل التغييرات في إعدادات التطبيق للاطلاع على الإصدارات السابقة دون اتصال.</String>
     <String id="History.Title">سجل التغييرات</String>
     <String id="History.Back">رجوع</String>

@@ -5,6 +5,8 @@ namespace AmtPtpControlPanel.WinUI3
     public partial class App : Application
     {
         private MainWindow? _window;
+        [System.Runtime.InteropServices.DllImport("user32")]
+        static extern uint GetDpiForWindow(nint window);
         // Held on the UI thread for the full lifetime of the raw-input listener.
         private Mutex? listener;
         private readonly List<(EventWaitHandle signal, RegisteredWaitHandle wait)> signals=new();
@@ -50,8 +52,10 @@ namespace AmtPtpControlPanel.WinUI3
             var display = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(window.AppWindow.Id,
                 Microsoft.UI.Windowing.DisplayAreaFallback.Primary);
             var area = display.WorkArea;
+            double scale = GetDpiForWindow(WinRT.Interop.WindowNative.GetWindowHandle(window)) / 96.0;
             window.AppWindow.Resize(new Windows.Graphics.SizeInt32(
-                System.Math.Min(900, area.Width), System.Math.Min(720, area.Height)));
+                System.Math.Min((int)Math.Round(900 * scale), area.Width),
+                System.Math.Min((int)Math.Round(720 * scale), area.Height)));
 
             _window = window;
             var queue=window.DispatcherQueue;
