@@ -1,6 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Localization>
   <Language id="en">
+    <String id="Update.Notes.1.7.16">Trackpad sections have short descriptions, rounded corners, even sizing, and a lighter hover that gently enlarges the row. The scrollbar sits at the edge of the window.</String>
+    <String id="Section.Description.Click">Click strength, sound, and feedback</String>
+    <String id="Section.Description.Gestures">Five-finger shortcuts and edge sliders</String>
+    <String id="Section.Description.Lift">When the pointer stops tracking</String>
+    <String id="Section.Description.Touch">Touch response and pointer behavior</String>
+    <String id="Section.Description.App">Startup, language, battery alerts, and updates</String>
     <String id="Update.Notes.1.7.15">A more compact Settings layout fits more sections on screen, with a slimmer battery card and tighter spacing.&#10;Settings opens centered on the display with a shorter default window.</String>
     <String id="Update.Notes.1.7.14">Add five-finger pinch gestures and more actions, including zoom, mute, navigation, and Task View.&#10;The floating keyboard follows Windows display scaling on TVs and other monitors.&#10;Improve the initial Settings window size, keyboard drawing, and pointer control in keyboard mode.</String>
     <String id="Update.Notes.1.7.13">Switch your Windows input language to Arabic to see and type Arabic letters on the floating keyboard.&#10;Open Changelog in App settings to browse past releases offline.</String>
@@ -75,6 +81,12 @@
   </Language>
 
   <Language id="ar">
+    <String id="Update.Notes.1.7.16">تتضمن أقسام لوحة التعقب أوصافًا موجزة وزوايا مستديرة وأحجامًا متناسقة. يصبح الصف أفتح ويكبر قليلًا عند المرور فوقه، ويظهر شريط التمرير عند حافة النافذة.</String>
+    <String id="Section.Description.Click">قوة النقر وصوته واستجابته</String>
+    <String id="Section.Description.Gestures">اختصارات الأصابع الخمسة والتحكم عبر الحواف</String>
+    <String id="Section.Description.Lift">متى يتوقف المؤشر عن التتبع</String>
+    <String id="Section.Description.Touch">استجابة اللمس وسلوك المؤشر</String>
+    <String id="Section.Description.App">بدء التشغيل واللغة وتنبيهات البطارية والتحديثات</String>
     <String id="Update.Notes.1.7.15">تصميم أكثر إحكامًا للإعدادات يعرض أقسامًا أكثر، مع بطاقة بطارية أصغر ومسافات أقل.&#10;تفتح الإعدادات في وسط الشاشة بنافذة أقصر افتراضيًا.</String>
     <String id="Update.Notes.1.7.14">إضافة إيماءات ضمّ الأصابع الخمسة وإبعادها، وإجراءات جديدة للتكبير وكتم الصوت والتنقل وعرض المهام.&#10;تتبع لوحة المفاتيح العائمة مقياس العرض في Windows على التلفزيون والشاشات الأخرى.&#10;تحسين حجم نافذة الإعدادات عند فتحها ورسم لوحة المفاتيح والتحكم بالمؤشر أثناء الكتابة.</String>
     <String id="Gesture.PinchIn">ضمّ الأصابع</String>
@@ -237,6 +249,12 @@
   </Language>
 
   <Language id="it">
+    <String id="Update.Notes.1.7.16">Le sezioni del trackpad hanno descrizioni brevi, angoli arrotondati e dimensioni uniformi. Al passaggio del puntatore la riga si schiarisce e si ingrandisce leggermente. La barra di scorrimento è sul bordo della finestra.</String>
+    <String id="Section.Description.Click">Intensità, suono e feedback del clic</String>
+    <String id="Section.Description.Gestures">Scorciatoie a cinque dita e controlli sui bordi</String>
+    <String id="Section.Description.Lift">Quando il puntatore smette di seguire il dito</String>
+    <String id="Section.Description.Touch">Risposta al tocco e comportamento del puntatore</String>
+    <String id="Section.Description.App">Avvio, lingua, avvisi batteria e aggiornamenti</String>
     <String id="Update.Notes.1.7.15">Le impostazioni più compatte mostrano più sezioni, con una scheda batteria più piccola e spazi ridotti.&#10;Le impostazioni si aprono al centro dello schermo in una finestra più bassa.</String>
     <String id="Update.Notes.1.7.14">Nuovi gesti di pizzico a cinque dita e azioni per zoom, audio, navigazione e Visualizzazione attività.&#10;La tastiera mobile segue il ridimensionamento dello schermo di Windows.&#10;Migliorati dimensioni iniziali delle impostazioni, disegno della tastiera e controllo del puntatore.</String>
     <String id="Update.Notes.1.7.13">Seleziona l’arabo come lingua di input di Windows per visualizzare e digitare lettere arabe sulla tastiera mobile.&#10;Consulta la cronologia delle modifiche offline nelle impostazioni dell’app.</String>
@@ -305,6 +323,12 @@
   </Language>
 
   <Language id="es">
+    <String id="Update.Notes.1.7.16">Las secciones del trackpad tienen descripciones breves, esquinas redondeadas y un tamaño uniforme. Al pasar el puntero, la fila se aclara y se amplía ligeramente. La barra de desplazamiento está en el borde de la ventana.</String>
+    <String id="Section.Description.Click">Intensidad, sonido y respuesta del clic</String>
+    <String id="Section.Description.Gestures">Atajos de cinco dedos y controles de borde</String>
+    <String id="Section.Description.Lift">Cuándo deja de moverse el puntero</String>
+    <String id="Section.Description.Touch">Respuesta táctil y comportamiento del puntero</String>
+    <String id="Section.Description.App">Inicio, idioma, alertas de batería y actualizaciones</String>
     <String id="Update.Notes.1.7.15">Los ajustes más compactos muestran más secciones, con una tarjeta de batería más pequeña y menos espacio.&#10;Los ajustes se abren centrados en la pantalla con una ventana más baja.</String>
     <String id="Update.Notes.1.7.14">Nuevos gestos de pellizco con cinco dedos y acciones de zoom, silencio, navegación y Vista de tareas.&#10;El teclado flotante sigue la escala de pantalla de Windows.&#10;Mejoras en el tamaño inicial de Ajustes, el dibujo del teclado y el control del puntero.</String>
     <String id="Update.Notes.1.7.13">Cambia el idioma de entrada de Windows a árabe para ver y escribir letras árabes en el teclado flotante.&#10;Consulta el historial de cambios sin conexión en los ajustes de la aplicación.</String>
@@ -373,6 +397,12 @@
   </Language>
 
   <Language id="fr">
+    <String id="Update.Notes.1.7.16">Les sections du trackpad ont des descriptions courtes, des coins arrondis et des dimensions régulières. Au survol, la ligne s’éclaircit et s’agrandit légèrement. La barre de défilement longe le bord de la fenêtre.</String>
+    <String id="Section.Description.Click">Force, son et retour du clic</String>
+    <String id="Section.Description.Gestures">Raccourcis à cinq doigts et commandes sur les bords</String>
+    <String id="Section.Description.Lift">Quand le pointeur cesse de suivre le doigt</String>
+    <String id="Section.Description.Touch">Réponse tactile et comportement du pointeur</String>
+    <String id="Section.Description.App">Démarrage, langue, alertes de batterie et mises à jour</String>
     <String id="Update.Notes.1.7.15">Les paramètres plus compacts affichent davantage de sections avec une carte de batterie plus fine et des espaces réduits.&#10;Les paramètres s’ouvrent au centre de l’écran dans une fenêtre moins haute.</String>
     <String id="Update.Notes.1.7.14">Ajout du pincement à cinq doigts et d’actions de zoom, de son, de navigation et de Vue des tâches.&#10;Le clavier flottant suit la mise à l’échelle de Windows.&#10;Amélioration de la taille initiale des paramètres, du rendu du clavier et du contrôle du pointeur.</String>
     <String id="Update.Notes.1.7.13">Passez la langue de saisie de Windows à l’arabe pour afficher et saisir des lettres arabes sur le clavier flottant.&#10;Consultez l’historique des versions hors ligne dans les paramètres de l’application.</String>
@@ -441,6 +471,12 @@
   </Language>
 
   <Language id="de">
+    <String id="Update.Notes.1.7.16">Die Trackpad-Abschnitte haben kurze Beschreibungen, abgerundete Ecken und einheitliche Größen. Beim Überfahren wird die Zeile heller und etwas größer. Die Bildlaufleiste liegt am Fensterrand.</String>
+    <String id="Section.Description.Click">Klickstärke, Ton und Feedback</String>
+    <String id="Section.Description.Gestures">Fünf-Finger-Kürzel und Randregler</String>
+    <String id="Section.Description.Lift">Wann der Zeiger dem Finger nicht mehr folgt</String>
+    <String id="Section.Description.Touch">Berührungsreaktion und Zeigerverhalten</String>
+    <String id="Section.Description.App">Autostart, Sprache, Akkuwarnungen und Updates</String>
     <String id="Update.Notes.1.7.15">Kompaktere Einstellungen zeigen mehr Abschnitte mit einer kleineren Akkuanzeige und geringeren Abständen.&#10;Die Einstellungen öffnen sich zentriert auf dem Bildschirm in einem niedrigeren Fenster.</String>
     <String id="Update.Notes.1.7.14">Neue Fünf-Finger-Ziehgesten und Aktionen für Zoom, Stummschaltung, Navigation und Taskansicht.&#10;Die schwebende Tastatur folgt der Windows-Anzeigeskalierung.&#10;Verbesserte Startgröße der Einstellungen, Tastaturdarstellung und Zeigersteuerung.</String>
     <String id="Update.Notes.1.7.13">Stelle die Windows-Eingabesprache auf Arabisch, um arabische Buchstaben auf der schwebenden Tastatur anzuzeigen und zu tippen.&#10;Öffne den Änderungsverlauf in den App-Einstellungen, um frühere Versionen offline anzusehen.</String>
@@ -509,6 +545,12 @@
   </Language>
 
   <Language id="pt">
+    <String id="Update.Notes.1.7.16">As seções do trackpad têm descrições curtas, cantos arredondados e tamanho uniforme. A linha clareia e cresce um pouco ao passar o ponteiro. A barra de rolagem fica na borda da janela.</String>
+    <String id="Section.Description.Click">Força, som e resposta do clique</String>
+    <String id="Section.Description.Gestures">Atalhos de cinco dedos e controles de borda</String>
+    <String id="Section.Description.Lift">Quando o ponteiro deixa de seguir o dedo</String>
+    <String id="Section.Description.Touch">Resposta ao toque e comportamento do ponteiro</String>
+    <String id="Section.Description.App">Inicialização, idioma, alertas de bateria e atualizações</String>
     <String id="Update.Notes.1.7.15">As configurações mais compactas mostram mais seções, com um cartão de bateria menor e espaços reduzidos.&#10;As configurações abrem no centro da tela em uma janela mais baixa.</String>
     <String id="Update.Notes.1.7.14">Novos gestos de pinça com cinco dedos e ações de zoom, silêncio, navegação e Visão de tarefas.&#10;O teclado flutuante segue a escala de tela do Windows.&#10;Melhorias no tamanho inicial das configurações, desenho do teclado e controle do ponteiro.</String>
     <String id="Update.Notes.1.7.13">Mude o idioma de entrada do Windows para árabe para ver e digitar letras árabes no teclado flutuante.&#10;Consulte o histórico de alterações offline nas configurações do aplicativo.</String>
@@ -577,6 +619,12 @@
   </Language>
 
   <Language id="ru">
+    <String id="Update.Notes.1.7.16">Разделы трекпада получили краткие описания, скруглённые углы и одинаковый размер. При наведении строка светлеет и слегка увеличивается. Полоса прокрутки расположена у края окна.</String>
+    <String id="Section.Description.Click">Сила, звук и отдача щелчка</String>
+    <String id="Section.Description.Gestures">Жесты пятью пальцами и регулировка по краям</String>
+    <String id="Section.Description.Lift">Когда указатель перестаёт следовать за пальцем</String>
+    <String id="Section.Description.Touch">Реакция на касания и поведение указателя</String>
+    <String id="Section.Description.App">Автозапуск, язык, уведомления о заряде и обновления</String>
     <String id="Update.Notes.1.7.15">Компактные настройки показывают больше разделов благодаря уменьшенной карточке батареи и отступам.&#10;Настройки открываются по центру экрана в окне меньшей высоты.</String>
     <String id="Update.Notes.1.7.14">Добавлены сведение и разведение пяти пальцев и действия масштабирования, звука, навигации и представления задач.&#10;Плавающая клавиатура учитывает масштаб экрана Windows.&#10;Улучшены начальный размер настроек, отрисовка клавиатуры и управление указателем.</String>
     <String id="Update.Notes.1.7.13">Переключите язык ввода Windows на арабский, чтобы видеть и вводить арабские буквы на плавающей клавиатуре.&#10;История изменений доступна в настройках приложения без подключения к интернету.</String>
@@ -645,6 +693,12 @@
   </Language>
 
   <Language id="zh">
+    <String id="Update.Notes.1.7.16">触控板设置分区新增简短说明，采用圆角和统一尺寸，悬停时整行略微变亮、放大。滚动条移至窗口边缘。</String>
+    <String id="Section.Description.Click">点击力度、声音和反馈</String>
+    <String id="Section.Description.Gestures">五指快捷操作和边缘滑块</String>
+    <String id="Section.Description.Lift">指针何时停止跟踪</String>
+    <String id="Section.Description.Touch">触控响应和指针行为</String>
+    <String id="Section.Description.App">启动、语言、电量提醒和更新</String>
     <String id="Update.Notes.1.7.15">设置布局更加紧凑，电池卡片更小，间距更窄，可显示更多设置分区。&#10;设置窗口默认高度更低，并在屏幕中央打开。</String>
     <String id="Update.Notes.1.7.14">新增五指捏合和张开手势，以及缩放、静音、导航和任务视图等操作。&#10;浮动键盘现在跟随 Windows 显示缩放设置。&#10;改进设置窗口的初始大小、键盘绘制和键盘模式下的指针控制。</String>
     <String id="Update.Notes.1.7.13">将 Windows 输入语言切换为阿拉伯语，即可在浮动键盘上查看和输入阿拉伯字母。&#10;在应用设置中打开更新日志，即可离线查看各版本的更改。</String>
@@ -713,6 +767,12 @@
   </Language>
 
   <Language id="ja">
+    <String id="Update.Notes.1.7.16">トラックパッドの各項目に短い説明を追加し、角を丸めて大きさを揃えました。マウスを重ねると行が少し明るく大きくなり、スクロールバーはウィンドウの端に表示されます。</String>
+    <String id="Section.Description.Click">クリックの強さ、音、フィードバック</String>
+    <String id="Section.Description.Gestures">5本指のショートカットとエッジスライダー</String>
+    <String id="Section.Description.Lift">ポインターが指の追跡を止めるタイミング</String>
+    <String id="Section.Description.Touch">タッチの反応とポインターの動作</String>
+    <String id="Section.Description.App">起動、言語、バッテリー通知、更新</String>
     <String id="Update.Notes.1.7.15">バッテリーカードと余白を小さくし、より多くの設定項目を表示できるようにしました。&#10;設定は高さを抑えたウィンドウで画面中央に開きます。</String>
     <String id="Update.Notes.1.7.14">5本指のピンチ操作と、ズーム、ミュート、移動、タスクビューの操作を追加しました。&#10;フローティングキーボードが Windows の表示倍率に追従します。&#10;設定の初期サイズ、キーボードの描画、ポインター制御を改善しました。</String>
     <String id="Update.Notes.1.7.13">Windows の入力言語をアラビア語に切り替えると、フローティングキーボードでアラビア文字を表示・入力できます。&#10;アプリ設定の変更履歴から、過去の更新内容をオフラインで確認できます。</String>
@@ -781,6 +841,12 @@
   </Language>
 
   <Language id="ko">
+    <String id="Update.Notes.1.7.16">트랙패드 섹션에 짧은 설명, 둥근 모서리, 균일한 크기를 적용했습니다. 포인터를 올리면 행이 살짝 밝아지고 커지며 스크롤 막대는 창 가장자리에 표시됩니다.</String>
+    <String id="Section.Description.Click">클릭 강도, 소리 및 피드백</String>
+    <String id="Section.Description.Gestures">다섯 손가락 단축 동작 및 가장자리 슬라이더</String>
+    <String id="Section.Description.Lift">포인터가 손가락 추적을 멈추는 시점</String>
+    <String id="Section.Description.Touch">터치 반응 및 포인터 동작</String>
+    <String id="Section.Description.App">시작, 언어, 배터리 알림 및 업데이트</String>
     <String id="Update.Notes.1.7.15">배터리 카드와 여백을 줄여 더 많은 설정 항목을 표시합니다.&#10;설정 창은 기본 높이가 낮아지고 화면 중앙에 열립니다.</String>
     <String id="Update.Notes.1.7.14">다섯 손가락 모으기와 벌리기 및 확대, 음소거, 탐색, 작업 보기 동작을 추가했습니다.&#10;플로팅 키보드가 Windows 디스플레이 배율을 따릅니다.&#10;설정 창의 초기 크기, 키보드 그리기, 포인터 제어를 개선했습니다.</String>
     <String id="Update.Notes.1.7.13">Windows 입력 언어를 아랍어로 전환하면 플로팅 키보드에서 아랍 문자를 보고 입력할 수 있습니다.&#10;앱 설정의 변경 기록에서 이전 버전의 변경 사항을 오프라인으로 확인할 수 있습니다.</String>

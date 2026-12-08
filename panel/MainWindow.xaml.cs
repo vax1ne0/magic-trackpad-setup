@@ -237,6 +237,7 @@ namespace AmtPtpControlPanel.WinUI3
             SettingsTab.Text = T("Input.SettingsTab", "Trackpad");
             KeyboardTab.Text = T("Input.KeyboardTab", "Keyboard");
             GestureTitle.Text = T("Input.GestureTitle", "Extra gestures");
+            GesturesDescription.Text = T("Section.Description.Gestures", "Five-finger shortcuts and edge sliders");
             EdgeSwitch.Header = T("Input.EdgeSwitch", "Edge sliders");
             EdgeHelp.Text = T("Input.EdgeHelp", "In trackpad mode, slide one finger along the left edge for screen brightness or the right edge for volume. The bottom is 0% and the top is 100%.");
             MediaSwitch.Header = T("Input.MediaSwitch", "Five-finger gestures");
@@ -274,6 +275,7 @@ namespace AmtPtpControlPanel.WinUI3
             EdgeStatus.Visibility = Visibility.Collapsed;
 
             ClickFeedbackTitle.Text = T("Section.ClickFeedbackMacOS", "Click feel");
+            ClickDescription.Text = T("Section.Description.Click", "Click strength, sound, and feedback");
             MacOSClickOptions.Content = T("ctlMacOSClickOptions", "Adjust click strength");
             SilentClicking.Content = T("ctlSilentClicking", "Use a quieter click");
             ClickStrengthLabel.Text = T("Section.ClickStrength", "Click strength");
@@ -291,6 +293,7 @@ namespace AmtPtpControlPanel.WinUI3
             MaximumFeedback.Content = T("ctlMaximumFeedback", "Use the strongest click feedback");
 
             LiftFingerTitle.Text = T("groupBox3", "Pointer lift-off");
+            LiftDescription.Text = T("Section.Description.Lift", "When the pointer stops tracking");
             StopDoNothing.Content = T("ctlStopDoNothing", "Keep tracking until I lift my finger");
             StopPressureText.Text = T("ctlStopPressure", "Stop tracking when pressure falls to this level");
             StopPressureLabelText.Text = T("ctlStopPressureLabel", "Suggested: 0");
@@ -298,12 +301,14 @@ namespace AmtPtpControlPanel.WinUI3
             StopSizeLabelText.Text = T("ctlStopSizeLabel", "Suggested: 7");
 
             OtherOptionsTitle.Text = T("groupBox4", "Touch and pointer settings");
+            TouchDescription.Text = T("Section.Description.Touch", "Touch response and pointer behavior");
             IgnoreNearFingers.Content = T("ctlIgnoreNearFingers", "Ignore fingers hovering above the surface");
             IgnoreButtonFingerText.Text = T("ctlIgnoreButtonFinger", "Ignore the finger holding a click while I drag");
             PalmRejection.Content = T("ctlPalmRejection", "Ignore accidental palm touches");
             InvertMovementText.Text = T("ctlInvertMovement", "Reverse both pointer directions for a rotated trackpad");
             AllowNonAdminAccessText.Text = T("ctlAllowNonAdminAccess", "Allow other apps to control haptics without administrator access");
             AppSettingsTitle.Text = T("App.Title", "App settings");
+            AppDescription.Text = T("Section.Description.App", "Startup, language, battery alerts, and updates");
             StartupSwitch.Header = T("Startup.Title", "Open at startup");
             foreach(var toggle in new[]{StartupSwitch,EdgeSwitch,MediaSwitch,KeyboardSwitch,FadeIdle})
             {

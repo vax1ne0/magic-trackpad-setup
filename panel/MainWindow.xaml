@@ -36,6 +36,11 @@
                 <Setter Property="Margin" Value="0,0,0,4"/>
             </Style>
 
+            <Style x:Key="SectionDescriptionStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
             <Style x:Key="SettingsIconTileStyle" TargetType="Border">
                 <Setter Property="Width" Value="32"/>
                 <Setter Property="Height" Value="32"/>
@@ -57,10 +62,10 @@
         </StackPanel>
 
         <!-- Settings -->
-        <Grid x:Name="SettingsBody" Grid.Row="1" Padding="24,0" RowSpacing="4">
+        <Grid x:Name="SettingsBody" Grid.Row="1" RowSpacing="4">
           <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
           <Grid>
-          <SelectorBar x:Name="Pages" SelectionChanged="PageChanged" Margin="-12,0,0,0">
+          <SelectorBar x:Name="Pages" SelectionChanged="PageChanged" Margin="12,0,24,0">
             <SelectorBar.Resources>
               <SolidColorBrush x:Key="SelectorBarItemPillFill" Color="Transparent"/>
             </SelectorBar.Resources>
@@ -75,7 +80,7 @@
           </Canvas>
           </Grid>
         <ScrollViewer x:Name="TrackpadPage" Grid.Row="1" Padding="0,2,0,10" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Spacing="8">
+            <StackPanel Margin="24,0" Spacing="4">
 
                 <!-- Compact battery summary -->
                 <Border Style="{StaticResource CardStyle}" Padding="16,12">
@@ -95,12 +100,15 @@
 
                 <local:SectionExpander x:Name="ClickSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
                         <Expander.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,0,0,0">
-                                <Border Style="{StaticResource SettingsIconTileStyle}">
-                                    <FontIcon Glyph="" FontSize="20" FontFamily="Segoe MDL2 Assets"/></Border>
-                                <TextBlock x:Name="ClickFeedbackTitle" Margin="0" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center" Text="MacOS click options" TextWrapping="Wrap"/>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SettingsIconTileStyle}"> <FontIcon Glyph="" FontSize="20" FontFamily="Segoe MDL2 Assets"/></Border>
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock x:Name="ClickFeedbackTitle" Text="Click feel" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="ClickDescription" Style="{StaticResource SectionDescriptionStyle}" Text="Click strength, sound, and feedback"/>
                             </StackPanel>
-                        </Expander.Header>
+                        </Grid>
+                    </Expander.Header>
                         <StackPanel Spacing="12">
 
                         <RadioButton x:Name="MacOSClickOptions" Content="Use macOS Click Options:" Checked="ClickOptions_Checked"/>
@@ -139,12 +147,15 @@
 
                 <local:SectionExpander x:Name="GesturesSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Expanding="Section_Expanding">
                     <Expander.Header>
-                        <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,8">
-                            <Border Style="{StaticResource SettingsIconTileStyle}">
-                                <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE815;" FontSize="20"/>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SettingsIconTileStyle}"> <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE815;" FontSize="20"/>
                             </Border>
-                            <TextBlock x:Name="GestureTitle" Text="Extra gestures" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center" Margin="0"/>
-                        </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock x:Name="GestureTitle" Text="Extra gestures" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="GesturesDescription" Style="{StaticResource SectionDescriptionStyle}" Text="Five-finger shortcuts and edge sliders"/>
+                            </StackPanel>
+                        </Grid>
                     </Expander.Header>
                     <StackPanel Spacing="12">
                         <ToggleSwitch x:Name="EdgeSwitch" Header="Edge sliders" Toggled="InputOptionChanged"/>
@@ -160,13 +171,16 @@
 
                 <local:SectionExpander x:Name="LiftSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
                         <Expander.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,0,0,0">
-                                <Border Style="{StaticResource SettingsIconTileStyle}">
-                                    <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SettingsIconTileStyle}"> <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
                                 </Border>
-                                <TextBlock x:Name="LiftFingerTitle" Margin="0" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center" Text="When you lift your finger from the trackpad" TextWrapping="Wrap"/>
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock x:Name="LiftFingerTitle" Text="Pointer lift-off" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="LiftDescription" Style="{StaticResource SectionDescriptionStyle}" Text="When the pointer stops tracking"/>
                             </StackPanel>
-                        </Expander.Header>
+                        </Grid>
+                    </Expander.Header>
                         <StackPanel Spacing="12">
 
                         <RadioButton x:Name="StopDoNothing" Content="Do nothing" Checked="StopOptions_Checked"/>
@@ -187,13 +201,16 @@
 
                 <local:SectionExpander x:Name="TouchSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
                         <Expander.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,0,0,0">
-                                <Border Style="{StaticResource SettingsIconTileStyle}">
-                                    <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SettingsIconTileStyle}"> <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
                                 </Border>
-                                <TextBlock x:Name="OtherOptionsTitle" Margin="0" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center" Text="Other options" TextWrapping="Wrap"/>
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock x:Name="OtherOptionsTitle" Text="Touch and pointer settings" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="TouchDescription" Style="{StaticResource SectionDescriptionStyle}" Text="Touch response and pointer behavior"/>
                             </StackPanel>
-                        </Expander.Header>
+                        </Grid>
+                    </Expander.Header>
                         <StackPanel Spacing="12">
 
                         <CheckBox x:Name="IgnoreNearFingers" Content="Ignore input from fingers not touching the trackpad surface"/>
@@ -216,10 +233,14 @@
 
                 <local:SectionExpander x:Name="AppSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Expanding="Section_Expanding">
                     <Expander.Header>
-                        <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                             <Border Style="{StaticResource SettingsIconTileStyle}"><FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE713;" FontSize="20"/></Border>
-                            <TextBlock x:Name="AppSettingsTitle" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center" Margin="0" Text="App settings"/>
-                        </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock x:Name="AppSettingsTitle" Text="App settings" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="AppDescription" Style="{StaticResource SectionDescriptionStyle}" Text="Startup, language, battery alerts, and updates"/>
+                            </StackPanel>
+                        </Grid>
                     </Expander.Header>
                     <StackPanel Spacing="10">
                         <ToggleSwitch x:Name="StartupSwitch" Header="Open at startup" Toggled="Startup_Toggled"/>
@@ -249,7 +270,7 @@
             </StackPanel>
         </ScrollViewer>
 
-          <ScrollViewer x:Name="KeyboardPage" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12">
+          <ScrollViewer x:Name="KeyboardPage" Grid.Row="1" Visibility="Collapsed"><StackPanel Margin="24,0" Spacing="12">
             <InfoBar x:Name="KeyboardError" Severity="Warning" IsOpen="False"/>
             <ToggleSwitch x:Name="KeyboardSwitch" Header="Sticker keyboard" Toggled="InputOptionChanged"/>
             <Border Style="{StaticResource CardStyle}">
