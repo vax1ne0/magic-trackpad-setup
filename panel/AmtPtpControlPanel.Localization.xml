@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Localization>
   <Language id="en">
+    <String id="Update.Notes.1.7.18">Settings rows keep their text and icons sharp on hover, with a subtle background animation.&#10;Touch and pointer settings has a hand icon with a small gear.</String>
     <String id="Update.Notes.1.7.17">The updater can reuse a matching installer from a configured local folder after verifying it against the GitHub release.</String>
     <String id="Update.Notes.1.7.16">Trackpad sections have short descriptions, rounded corners, even sizing, and a lighter hover that gently enlarges the row. The scrollbar sits at the edge of the window.</String>
     <String id="Section.Description.Click">Click strength, sound, and feedback</String>
@@ -82,6 +83,7 @@
   </Language>
 
   <Language id="ar">
+    <String id="Update.Notes.1.7.18">تبقى النصوص والأيقونات واضحة عند المرور فوق صفوف الإعدادات، مع حركة خفيفة للخلفية.&#10;أصبحت لإعدادات اللمس والمؤشر أيقونة يد مع ترس صغير.</String>
     <String id="Update.Notes.1.7.17">يمكن لأداة التحديث استخدام المثبّت من مجلد محلي محدد بعد التحقق من مطابقته لإصدار GitHub.</String>
     <String id="Update.Notes.1.7.16">تتضمن أقسام لوحة التعقب أوصافًا موجزة وزوايا مستديرة وأحجامًا متناسقة. يصبح الصف أفتح ويكبر قليلًا عند المرور فوقه، ويظهر شريط التمرير عند حافة النافذة.</String>
     <String id="Section.Description.Click">قوة النقر وصوته واستجابته</String>
@@ -251,6 +253,7 @@
   </Language>
 
   <Language id="it">
+    <String id="Update.Notes.1.7.18">Testo e icone restano nitidi al passaggio del puntatore, con una lieve animazione dello sfondo.&#10;Le impostazioni di tocco e puntatore hanno un’icona a forma di mano con un piccolo ingranaggio.</String>
     <String id="Update.Notes.1.7.17">Gli aggiornamenti possono usare un programma di installazione già presente in una cartella locale, dopo averne verificato la corrispondenza con la versione su GitHub.</String>
     <String id="Update.Notes.1.7.16">Le sezioni del trackpad hanno descrizioni brevi, angoli arrotondati e dimensioni uniformi. Al passaggio del puntatore la riga si schiarisce e si ingrandisce leggermente. La barra di scorrimento è sul bordo della finestra.</String>
     <String id="Section.Description.Click">Intensità, suono e feedback del clic</String>
@@ -326,6 +329,7 @@
   </Language>
 
   <Language id="es">
+    <String id="Update.Notes.1.7.18">El texto y los iconos se mantienen nítidos al pasar el puntero, con una animación suave del fondo.&#10;Los ajustes táctiles y del puntero tienen un icono de mano con un engranaje pequeño.</String>
     <String id="Update.Notes.1.7.17">El actualizador puede usar un instalador de una carpeta local configurada tras comprobar que coincide con el publicado en GitHub.</String>
     <String id="Update.Notes.1.7.16">Las secciones del trackpad tienen descripciones breves, esquinas redondeadas y un tamaño uniforme. Al pasar el puntero, la fila se aclara y se amplía ligeramente. La barra de desplazamiento está en el borde de la ventana.</String>
     <String id="Section.Description.Click">Intensidad, sonido y respuesta del clic</String>
@@ -401,6 +405,7 @@
   </Language>
 
   <Language id="fr">
+    <String id="Update.Notes.1.7.18">Les textes et icônes restent nets au survol, avec une légère animation du fond.&#10;Les paramètres tactiles et du pointeur ont une icône de main avec un petit engrenage.</String>
     <String id="Update.Notes.1.7.17">Le programme de mise à jour peut réutiliser un installateur présent dans un dossier local configuré après avoir vérifié sa correspondance avec la version publiée sur GitHub.</String>
     <String id="Update.Notes.1.7.16">Les sections du trackpad ont des descriptions courtes, des coins arrondis et des dimensions régulières. Au survol, la ligne s’éclaircit et s’agrandit légèrement. La barre de défilement longe le bord de la fenêtre.</String>
     <String id="Section.Description.Click">Force, son et retour du clic</String>
@@ -476,6 +481,7 @@
   </Language>
 
   <Language id="de">
+    <String id="Update.Notes.1.7.18">Texte und Symbole bleiben beim Überfahren scharf, während der Hintergrund sanft animiert wird.&#10;Die Touch- und Zeigereinstellungen haben ein Handsymbol mit einem kleinen Zahnrad.</String>
     <String id="Update.Notes.1.7.17">Der Updater kann ein Installationspaket aus einem konfigurierten lokalen Ordner wiederverwenden, nachdem er es mit der GitHub-Veröffentlichung abgeglichen hat.</String>
     <String id="Update.Notes.1.7.16">Die Trackpad-Abschnitte haben kurze Beschreibungen, abgerundete Ecken und einheitliche Größen. Beim Überfahren wird die Zeile heller und etwas größer. Die Bildlaufleiste liegt am Fensterrand.</String>
     <String id="Section.Description.Click">Klickstärke, Ton und Feedback</String>
@@ -551,6 +557,7 @@
   </Language>
 
   <Language id="pt">
+    <String id="Update.Notes.1.7.18">O texto e os ícones continuam nítidos ao passar o ponteiro, com uma animação suave no fundo.&#10;Os ajustes de toque e ponteiro têm um ícone de mão com uma pequena engrenagem.</String>
     <String id="Update.Notes.1.7.17">O atualizador pode reutilizar um instalador de uma pasta local configurada após verificar se ele corresponde à versão publicada no GitHub.</String>
     <String id="Update.Notes.1.7.16">As seções do trackpad têm descrições curtas, cantos arredondados e tamanho uniforme. A linha clareia e cresce um pouco ao passar o ponteiro. A barra de rolagem fica na borda da janela.</String>
     <String id="Section.Description.Click">Força, som e resposta do clique</String>
@@ -626,6 +633,7 @@
   </Language>
 
   <Language id="ru">
+    <String id="Update.Notes.1.7.18">Текст и значки остаются чёткими при наведении, а фон слегка анимируется.&#10;У настроек касаний и указателя появился значок руки с маленькой шестерёнкой.</String>
     <String id="Update.Notes.1.7.17">Программа обновления может использовать установщик из настроенной локальной папки после проверки его соответствия выпуску на GitHub.</String>
     <String id="Update.Notes.1.7.16">Разделы трекпада получили краткие описания, скруглённые углы и одинаковый размер. При наведении строка светлеет и слегка увеличивается. Полоса прокрутки расположена у края окна.</String>
     <String id="Section.Description.Click">Сила, звук и отдача щелчка</String>
@@ -701,6 +709,7 @@
   </Language>
 
   <Language id="zh">
+    <String id="Update.Notes.1.7.18">悬停在设置行上时，背景轻微变化，文字和图标保持清晰。&#10;触控与指针设置采用手形与小齿轮图标。</String>
     <String id="Update.Notes.1.7.17">更新程序可以使用指定本地文件夹中的安装包，并验证它与 GitHub 发布的文件一致。</String>
     <String id="Update.Notes.1.7.16">触控板设置分区新增简短说明，采用圆角和统一尺寸，悬停时整行略微变亮、放大。滚动条移至窗口边缘。</String>
     <String id="Section.Description.Click">点击力度、声音和反馈</String>
@@ -776,6 +785,7 @@
   </Language>
 
   <Language id="ja">
+    <String id="Update.Notes.1.7.18">マウスを重ねると背景だけがわずかに動き、文字とアイコンは鮮明なままです。&#10;タッチとポインターの設定に、小さな歯車が付いた手のアイコンを追加しました。</String>
     <String id="Update.Notes.1.7.17">設定したローカルフォルダーのインストーラーが GitHub のリリースと一致する場合、更新に再利用できます。</String>
     <String id="Update.Notes.1.7.16">トラックパッドの各項目に短い説明を追加し、角を丸めて大きさを揃えました。マウスを重ねると行が少し明るく大きくなり、スクロールバーはウィンドウの端に表示されます。</String>
     <String id="Section.Description.Click">クリックの強さ、音、フィードバック</String>
@@ -851,6 +861,7 @@
   </Language>
 
   <Language id="ko">
+    <String id="Update.Notes.1.7.18">설정 행에 포인터를 올리면 배경이 부드럽게 움직이고 텍스트와 아이콘은 선명하게 유지됩니다.&#10;터치 및 포인터 설정에 작은 톱니바퀴가 겹쳐진 손 아이콘이 표시됩니다.</String>
     <String id="Update.Notes.1.7.17">업데이터가 지정된 로컬 폴더의 설치 파일을 GitHub 릴리스와 대조한 뒤 재사용할 수 있습니다.</String>
     <String id="Update.Notes.1.7.16">트랙패드 섹션에 짧은 설명, 둥근 모서리, 균일한 크기를 적용했습니다. 포인터를 올리면 행이 살짝 밝아지고 커지며 스크롤 막대는 창 가장자리에 표시됩니다.</String>
     <String id="Section.Description.Click">클릭 강도, 소리 및 피드백</String>
