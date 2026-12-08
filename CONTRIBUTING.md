@@ -4,7 +4,7 @@ Keep the app small, understandable, and consistent with Windows 11. Prefer nativ
 
 ## Development
 
-Build a complete local preview with `Build-Preview.ps1` and open its `MagicTrackpadSetup.exe` launcher so the tray monitor is available. Use a local app preview for UI and behavior changes so several rounds of feedback can go into one release. Build a local MSI when testing installation or upgrades. When the maintainer asks to ship, follow the release checklist for the batch. A request to commit and push publishes the source only.
+Build a complete local preview with `Build-Preview.ps1` and open its `MagicTrackpadSetup.exe` launcher so the tray monitor is available. Use a local app preview for UI and behavior changes so several rounds of feedback can go into one release. Build a local MSI when testing installation or upgrades. When the maintainer asks to push or ship app or installer changes, follow the release checklist for the batch and publish the matching installer.
 
 See [build instructions](docs/technical-details.md#build-from-source). The supported installer target is Windows 11 x64. Keep upstream credits and licenses intact. Avoid committing generated binaries, driver downloads, local settings, or build output.
 

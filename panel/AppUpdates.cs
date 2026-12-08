@@ -60,27 +60,59 @@ internal static class AppUpdates
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
             deadline.CancelAfter(TimeSpan.FromMinutes(15));
             token = deadline.Token;
+            if (await TryStageLocalInstaller(release, file, token, reportBytes).ConfigureAwait(false))
+                return file;
+
             using var response = await Client.GetAsync(release.Download, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             await using var source = await response.Content.ReadAsStreamAsync(token);
-            await using var target = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true);
-            using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-            var buffer = new byte[81920];
-            long total = 0;
-            int count;
-            while ((count = await source.ReadAsync(buffer, token)) != 0)
-            {
-                total += count;
-                if (total > release.Size) throw new InvalidDataException();
-                await target.WriteAsync(buffer.AsMemory(0, count), token);
-                hash.AppendData(buffer, 0, count);
-                reportBytes?.Invoke(total);
-            }
-            if (total != release.Size || !Convert.ToHexString(hash.GetHashAndReset()).Equals(release.Digest,
-                    StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException();
+            await StageInstaller(source, release, file, token, reportBytes).ConfigureAwait(false);
             return file;
         }
         catch { Discard(file); throw; }
+    }
+
+    internal const string LocalInstallerFolderPreference = "LocalUpdateInstallerFolder";
+
+    private static async Task<bool> TryStageLocalInstaller(AppRelease release, string file, CancellationToken token, Action<long>? reportBytes)
+    {
+        string folder = AppPreferences.ReadText(LocalInstallerFolderPreference, "");
+        if (!Path.IsPathFullyQualified(folder)) return false;
+
+        string local = Path.Combine(folder, $"Magic-Trackpad-Setup-{release.Version}-x64.msi");
+        try
+        {
+            await using var source = new FileStream(local, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, true);
+            if (source.Length != release.Size) return false;
+            await StageInstaller(source, release, file, token, reportBytes).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
+        {
+            token.ThrowIfCancellationRequested();
+            File.Delete(file);
+            reportBytes?.Invoke(0);
+            return false;
+        }
+    }
+
+    private static async Task StageInstaller(Stream source, AppRelease release, string file, CancellationToken token, Action<long>? reportBytes)
+    {
+        await using var target = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true);
+        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        var buffer = new byte[81920];
+        long total = 0;
+        int count;
+        while ((count = await source.ReadAsync(buffer, token).ConfigureAwait(false)) != 0)
+        {
+            total += count;
+            if (total > release.Size) throw new InvalidDataException();
+            await target.WriteAsync(buffer.AsMemory(0, count), token).ConfigureAwait(false);
+            hash.AppendData(buffer, 0, count);
+            reportBytes?.Invoke(total);
+        }
+        if (total != release.Size || !Convert.ToHexString(hash.GetHashAndReset()).Equals(release.Digest,
+                StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException();
     }
 
     internal static void Discard(string file)
