@@ -7,7 +7,7 @@ The community MSI and apps are unsigned. Windows can show an unknown-publisher p
 Verify the MSI with PowerShell and compare the output to SHA256SUMS.txt on the same release:
 
 ~~~powershell
-Get-FileHash .\Magic-Trackpad-Setup-1.7.19-x64.msi -Algorithm SHA256
+Get-FileHash .\Magic-Trackpad-Setup-1.7.20-x64.msi -Algorithm SHA256
 ~~~
 
 The battery monitor runs elevated to use the driver's Bluetooth battery interface. Its readings and discharge history stay on the PC. Runtime estimates include idle time while connected. Pairing is manual.
@@ -24,7 +24,7 @@ Upgrades retain settings and battery history. Run the installed version’s MSI 
 
 One x64 MSI offers two installation choices. The recommended setup includes the driver, control panel, and taskbar battery indicator. Driver only installs the signed driver and its accompanying source and license. Windows Settings remains available for standard gestures. To add or remove the companion app later, run the same MSI and select **Change**. For unattended driver-only setup, set `ADDLOCAL=Main`. Full setup uses `ADDLOCAL=Main,App`.
 
-In the full app, use **App settings → Check for updates**. A check contacts the official GitHub repository for its latest stable release. When a newer x64 MSI is available, the panel downloads it to Program Files and verifies its size and GitHub SHA-256 digest. **Update on next launch** saves the verified MSI in the installation’s protected update cache. Closing settings or shutting down preserves the download. The next settings launch or enabled sign-in launch claims it and checks its SHA-256 again before installation. A sign-in update starts the tray monitor in the background. **Restart and update** applies the downloaded MSI and reopens the panel. Windows Installer runs silently during this step. The update follows the same unsigned community release trust model as a manual download.
+In the full app, use **App settings → Check for updates**. A check contacts the official GitHub repository for its latest stable release. When a newer x64 MSI is available, the panel downloads it to Program Files and verifies its size and GitHub SHA-256 digest. **Update on next launch** saves the verified MSI in the installation’s protected update cache. Closing settings or shutting down preserves the download. The next settings launch or enabled sign-in launch claims it and checks its SHA-256 again before installation. A sign-in update starts the tray monitor in the background. **Restart and update** applies the downloaded MSI and reopens the panel. Windows Installer shows progress after the settings window closes. Deferred updates install silently. The update follows the same unsigned community release trust model as a manual download.
 
 ## Build from source
 

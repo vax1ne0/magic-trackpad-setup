@@ -4,6 +4,7 @@ $file = $env:TRACKPAD_UPDATE_FILE
 $panel = Join-Path $root 'Panel\AmtPtpControlPanel.WinUI3.exe'
 $tray = Join-Path $root 'TrackpadBattery.exe'
 $session = [Diagnostics.Process]::GetCurrentProcess().SessionId
+$background = $env:TRACKPAD_BACKGROUND -eq '1'
 $hadTray = $false
 $installed = $false
 try {
@@ -16,7 +17,8 @@ try {
         $hadTray = $monitors.Count -gt 0
         foreach ($process in $monitors) { $process.Kill(); $process.WaitForExit() }
         $installer = Join-Path ([Environment]::SystemDirectory) 'msiexec.exe'
-        $result = Start-Process $installer -ArgumentList @('/i', ('"' + $file + '"'), '/quiet', '/norestart', 'ADDLOCAL=Main,App') -Wait -PassThru
+        $displayMode = if ($env:TRACKPAD_SHOW_INSTALL_PROGRESS -eq '1') { '/passive' } else { '/quiet' }
+        $result = Start-Process $installer -ArgumentList @('/i', ('"' + $file + '"'), $displayMode, '/norestart', 'ADDLOCAL=Main,App') -Wait -PassThru
         if ($result.ExitCode -notin 0,3010) { throw "Windows Installer returned $($result.ExitCode)." }
         $installed = $true
         if ($result.ExitCode -eq 3010) {
@@ -43,7 +45,7 @@ try {
     }
     $env:TRACKPAD_UPDATE_SHA = $null
     if (($hadTray -or $env:TRACKPAD_START_TRAY -eq "1") -and (Test-Path -LiteralPath $tray)) { Start-Process -FilePath $tray -ArgumentList "--resume" -WindowStyle Hidden }
-    if ($env:TRACKPAD_BACKGROUND -ne '1' -and (Test-Path -LiteralPath $panel)) {
+    if (!$background -and (Test-Path -LiteralPath $panel)) {
         Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static class UpdateFocus { [DllImport("user32")] public static extern bool AllowSetForegroundWindow(int id); }'
         $launch = @{ FilePath = $panel; WindowStyle = 'Normal'; PassThru = $true }
         if ($installed) { $launch.ArgumentList = '--updated' }

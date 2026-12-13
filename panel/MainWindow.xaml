@@ -174,7 +174,7 @@
                         <ToggleSwitch x:Name="MediaSwitch" Header="Five-finger gestures" Toggled="InputOptionChanged"/>
                         <StackPanel x:Name="GestureRows"/>
                         <TextBlock x:Name="GuardInfo" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
-                        <HyperlinkButton x:Name="WindowsGestureLink" Content="Three- and four-finger settings in Windows" Click="TouchpadSettingsButton_Click"/>
+                        <HyperlinkButton x:Name="WindowsGestureLink" Content="Three- and four-finger settings in Windows" Click="WindowsGestureLink_Click"/>
                         <TextBlock x:Name="MediaFeedback" AutomationProperties.LiveSetting="Polite" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"/>
                     </StackPanel>
                 </local:SectionExpander>
@@ -290,7 +290,7 @@
             </StackPanel>
         </ScrollViewer>
 
-          <ScrollViewer x:Name="KeyboardPage" Grid.Row="1" Visibility="Collapsed"><StackPanel Margin="24,0" Spacing="12">
+          <ScrollViewer x:Name="KeyboardPage" Grid.Row="1" Visibility="Collapsed"><StackPanel Margin="24,0,24,16" Spacing="12">
             <InfoBar x:Name="KeyboardError" Severity="Warning" IsOpen="False"/>
             <ToggleSwitch x:Name="KeyboardSwitch" Header="Sticker keyboard" Toggled="InputOptionChanged"/>
             <Border Style="{StaticResource CardStyle}">
@@ -397,7 +397,8 @@
             <Viewbox Stretch="Uniform" MaxHeight="350" HorizontalAlignment="Center" FlowDirection="LeftToRight">
                 <Canvas x:Name="Sticker" Width="640" Height="459.6" IsHitTestVisible="False"/>
             </Viewbox>
-            <TextBox x:Name="Practice" PlaceholderText="Try typing here" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60"/>
+            <TextBox x:Name="Practice" PlaceholderText="Try typing here" AcceptsReturn="True" TextWrapping="Wrap"
+                     Height="44" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
           </StackPanel></ScrollViewer>
         </Grid>
 

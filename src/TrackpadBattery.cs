@@ -198,6 +198,12 @@ internal static class Program
     [STAThread]
     static void Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--open-advanced-gestures")
+        {
+            WindowsGestureSettings.Open();
+            return;
+        }
+
         if (args.Length == 1 && args[0] == "--remove-autostart")
         {
             StartupPreference.Disable();

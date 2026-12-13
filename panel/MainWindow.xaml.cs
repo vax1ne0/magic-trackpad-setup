@@ -483,6 +483,19 @@ namespace AmtPtpControlPanel.WinUI3
             }
         }
 
+        private void WindowsGestureLink_Click(object sender, RoutedEventArgs e)
+        {
+            var helper = System.IO.Path.GetFullPath(System.IO.Path.Combine(AppContext.BaseDirectory, "..", "TrackpadBattery.exe"));
+            try
+            {
+                Process.Start(helper, "--open-advanced-gestures");
+            }
+            catch (System.ComponentModel.Win32Exception)
+            {
+                TouchpadSettingsButton_Click(sender, e);
+            }
+        }
+
         private void TouchpadSettingsButton_Click(object sender, RoutedEventArgs e)
         {
             try

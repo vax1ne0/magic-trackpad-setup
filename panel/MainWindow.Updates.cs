@@ -116,7 +116,7 @@ public sealed partial class MainWindow
             }
             if (choice == ContentDialogResult.Primary)
             {
-                AppUpdates.Restart(root, pendingInstaller, pendingRelease!.Digest);
+                AppUpdates.Restart(root, pendingInstaller, pendingRelease!.Digest, showInstallProgress: true);
                 pendingInstaller = null;
                 ExitPanel();
             }

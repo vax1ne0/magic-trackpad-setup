@@ -159,7 +159,7 @@ internal static class AppUpdates
         finally { File.Delete(claim); }
     }
 
-    internal static void Restart(string root, string file, string digest, bool background = false, bool startTray = false)
+    internal static void Restart(string root, string file, string digest, bool background = false, bool startTray = false, bool showInstallProgress = false)
     {
         // Read the fixed handoff before MSI replaces the app. Paths travel as data.
         using var stream = typeof(AppUpdates).Assembly.GetManifestResourceStream("UpdateAndRestart.ps1")!;
@@ -177,6 +177,7 @@ internal static class AppUpdates
         start.Environment["TRACKPAD_PANEL_PID"] = Environment.ProcessId.ToString();
         start.Environment["TRACKPAD_BACKGROUND"] = background ? "1" : "0";
         start.Environment["TRACKPAD_START_TRAY"] = startTray ? "1" : "0";
+        start.Environment["TRACKPAD_SHOW_INSTALL_PROGRESS"] = showInstallProgress ? "1" : "0";
         using var helper=Process.Start(start)!;
         if(!background)AllowSetForegroundWindow(helper.Id);
     }

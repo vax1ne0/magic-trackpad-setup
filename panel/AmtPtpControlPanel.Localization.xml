@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Localization>
   <Language id="en">
+    <String id="Update.Notes.1.7.20">Open Advanced gestures in Windows directly to customize three- and four-finger actions.&#10;See installation progress when you choose Restart and update.</String>
     <String id="Update.Notes.1.7.19">Keyboard sliders show a live overlay preview while you drag and offer per-slider undo.&#10;Refine how Trackpad sections close and reduce unnecessary work in the battery monitor.</String>
     <String id="Input.UndoSlider">Undo change to {0}</String>
     <String id="Update.Notes.1.7.18">Settings rows keep their text and icons sharp on hover, with a subtle background animation.&#10;Touch and pointer settings has a hand icon with a small gear.</String>
@@ -85,6 +86,7 @@
   </Language>
 
   <Language id="ar">
+    <String id="Update.Notes.1.7.20">افتح الإيماءات المتقدمة في Windows مباشرة لتخصيص إيماءات ثلاثة وأربعة أصابع.&#10;تابع تقدم التثبيت عند اختيار إعادة التشغيل والتحديث.</String>
     <String id="Update.Notes.1.7.19">تعرض أشرطة تمرير لوحة المفاتيح معاينة مباشرة أثناء السحب، مع إمكانية التراجع لكل شريط.&#10;تحسين طي أقسام لوحة التعقب وتقليل العمل الزائد في مراقب البطارية.</String>
     <String id="Input.UndoSlider">تراجع عن تغيير {0}</String>
     <String id="Update.Notes.1.7.18">تبقى النصوص والأيقونات واضحة عند المرور فوق صفوف الإعدادات، مع حركة خفيفة للخلفية.&#10;أصبحت لإعدادات اللمس والمؤشر أيقونة يد مع ترس صغير.</String>
@@ -257,6 +259,7 @@
   </Language>
 
   <Language id="it">
+    <String id="Update.Notes.1.7.20">Apri direttamente i gesti avanzati di Windows per personalizzare le azioni con tre e quattro dita.&#10;Visualizza l’avanzamento dell’installazione quando scegli di riavviare e aggiornare.</String>
     <String id="Update.Notes.1.7.19">I cursori della tastiera mostrano un’anteprima in tempo reale durante il trascinamento e consentono di annullare le modifiche singolarmente.&#10;Migliorata la chiusura delle sezioni e ridotto il lavoro del monitor batteria.</String>
     <String id="Input.UndoSlider">Annulla modifica di {0}</String>
     <String id="Update.Notes.1.7.18">Testo e icone restano nitidi al passaggio del puntatore, con una lieve animazione dello sfondo.&#10;Le impostazioni di tocco e puntatore hanno un’icona a forma di mano con un piccolo ingranaggio.</String>
@@ -335,6 +338,7 @@
   </Language>
 
   <Language id="es">
+    <String id="Update.Notes.1.7.20">Abre directamente los gestos avanzados de Windows para personalizar las acciones de tres y cuatro dedos.&#10;Consulta el progreso de la instalación al elegir reiniciar y actualizar.</String>
     <String id="Update.Notes.1.7.19">Los controles de la pantalla del teclado muestran una vista previa al arrastrar y permiten deshacer cada ajuste por separado.&#10;Se ajustó el cierre de las secciones y se redujo el trabajo del monitor de batería.</String>
     <String id="Input.UndoSlider">Deshacer cambio en {0}</String>
     <String id="Update.Notes.1.7.18">El texto y los iconos se mantienen nítidos al pasar el puntero, con una animación suave del fondo.&#10;Los ajustes táctiles y del puntero tienen un icono de mano con un engranaje pequeño.</String>
@@ -413,6 +417,7 @@
   </Language>
 
   <Language id="fr">
+    <String id="Update.Notes.1.7.20">Ouvrez directement les gestes avancés de Windows pour personnaliser les actions à trois et quatre doigts.&#10;Suivez la progression de l’installation lorsque vous choisissez de redémarrer et de mettre à jour.</String>
     <String id="Update.Notes.1.7.19">Les curseurs du clavier affichent un aperçu en direct et permettent d’annuler les changements séparément.&#10;La fermeture des sections a été ajustée et le moniteur de batterie a été allégé.</String>
     <String id="Input.UndoSlider">Annuler la modification de {0}</String>
     <String id="Update.Notes.1.7.18">Les textes et icônes restent nets au survol, avec une légère animation du fond.&#10;Les paramètres tactiles et du pointeur ont une icône de main avec un petit engrenage.</String>
@@ -491,6 +496,7 @@
   </Language>
 
   <Language id="de">
+    <String id="Update.Notes.1.7.20">Öffne die erweiterten Gesten in Windows direkt, um Aktionen für drei und vier Finger anzupassen.&#10;Beim Neustart zum Aktualisieren wird der Installationsfortschritt angezeigt.</String>
     <String id="Update.Notes.1.7.19">Tastaturregler zeigen beim Ziehen eine Live-Vorschau und lassen sich einzeln rückgängig machen.&#10;Das Schließen der Trackpad-Bereiche wurde überarbeitet und die Akkuanzeige entlastet.</String>
     <String id="Input.UndoSlider">Änderung an {0} rückgängig machen</String>
     <String id="Update.Notes.1.7.18">Texte und Symbole bleiben beim Überfahren scharf, während der Hintergrund sanft animiert wird.&#10;Die Touch- und Zeigereinstellungen haben ein Handsymbol mit einem kleinen Zahnrad.</String>
@@ -569,6 +575,7 @@
   </Language>
 
   <Language id="pt">
+    <String id="Update.Notes.1.7.20">Abra diretamente os gestos avançados do Windows para personalizar as ações com três e quatro dedos.&#10;Veja o progresso da instalação ao escolher reiniciar e atualizar.</String>
     <String id="Update.Notes.1.7.19">Os controles do teclado exibem uma prévia ao arrastar e permitem desfazer cada ajuste separadamente.&#10;O fechamento das seções foi ajustado e o monitor de bateria faz menos trabalho.</String>
     <String id="Input.UndoSlider">Desfazer alteração em {0}</String>
     <String id="Update.Notes.1.7.18">O texto e os ícones continuam nítidos ao passar o ponteiro, com uma animação suave no fundo.&#10;Os ajustes de toque e ponteiro têm um ícone de mão com uma pequena engrenagem.</String>
@@ -647,6 +654,7 @@
   </Language>
 
   <Language id="ru">
+    <String id="Update.Notes.1.7.20">Открывайте дополнительные жесты Windows напрямую, чтобы настроить действия тремя и четырьмя пальцами.&#10;При перезапуске для обновления отображается ход установки.</String>
     <String id="Update.Notes.1.7.19">Ползунки клавиатуры показывают предварительный просмотр при перетаскивании. Изменения можно отменять отдельно для каждого ползунка.&#10;Уточнена анимация сворачивания разделов и снижена нагрузка индикатора заряда.</String>
     <String id="Input.UndoSlider">Отменить изменение «{0}»</String>
     <String id="Update.Notes.1.7.18">Текст и значки остаются чёткими при наведении, а фон слегка анимируется.&#10;У настроек касаний и указателя появился значок руки с маленькой шестерёнкой.</String>
@@ -725,6 +733,7 @@
   </Language>
 
   <Language id="zh">
+    <String id="Update.Notes.1.7.20">直接打开 Windows 的高级手势页面，自定义三指和四指操作。&#10;选择重启并更新时可查看安装进度。</String>
     <String id="Update.Notes.1.7.19">拖动键盘滑块时会实时预览浮动键盘，各滑块支持单独撤销。&#10;调整触控板设置的收起动画，减少电池监视器的重复工作。</String>
     <String id="Input.UndoSlider">撤销对“{0}”的更改</String>
     <String id="Update.Notes.1.7.18">悬停在设置行上时，背景轻微变化，文字和图标保持清晰。&#10;触控与指针设置采用手形与小齿轮图标。</String>
@@ -803,6 +812,7 @@
   </Language>
 
   <Language id="ja">
+    <String id="Update.Notes.1.7.20">Windows の詳細なジェスチャを直接開き、3 本指と 4 本指の操作をカスタマイズできます。&#10;再起動して更新するときにインストールの進行状況を確認できます。</String>
     <String id="Update.Notes.1.7.19">キーボードのスライダーを動かすとプレビューが表示され、変更はスライダーごとに元に戻せます。&#10;トラックパッド設定を閉じる動きを調整し、バッテリー監視の処理を減らしました。</String>
     <String id="Input.UndoSlider">「{0}」の変更を元に戻す</String>
     <String id="Update.Notes.1.7.18">マウスを重ねると背景だけがわずかに動き、文字とアイコンは鮮明なままです。&#10;タッチとポインターの設定に、小さな歯車が付いた手のアイコンを追加しました。</String>
@@ -881,6 +891,7 @@
   </Language>
 
   <Language id="ko">
+    <String id="Update.Notes.1.7.20">Windows의 고급 제스처를 바로 열어 세 손가락 및 네 손가락 동작을 설정할 수 있습니다.&#10;다시 시작하여 업데이트할 때 설치 진행률이 표시됩니다.</String>
     <String id="Update.Notes.1.7.19">키보드 슬라이더를 드래그하면 미리보기가 나타나며 슬라이더별로 변경을 되돌릴 수 있습니다.&#10;트랙패드 설정이 접히는 동작을 다듬고 배터리 모니터의 불필요한 작업을 줄였습니다.</String>
     <String id="Input.UndoSlider">{0} 변경 실행 취소</String>
     <String id="Update.Notes.1.7.18">설정 행에 포인터를 올리면 배경이 부드럽게 움직이고 텍스트와 아이콘은 선명하게 유지됩니다.&#10;터치 및 포인터 설정에 작은 톱니바퀴가 겹쳐진 손 아이콘이 표시됩니다.</String>
