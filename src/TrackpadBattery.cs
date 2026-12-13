@@ -1,15 +1,10 @@
 using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.IO;
-using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.Win32;
-using Microsoft.Win32.SafeHandles;
 
 internal sealed class RuntimeEstimate
 {
@@ -83,6 +78,7 @@ internal sealed class TrayApp : ApplicationContext
     readonly RuntimeEstimate estimate = new RuntimeEstimate(Path.Combine(DataFolder, "discharge.csv"));
     readonly Control dispatcher = new Control();
     Icon currentIcon;
+    int iconLevel = -1;
     bool busy, closed, warnedLow;
     internal static readonly string DataFolder = Path.Combine(
         AppDomain.CurrentDomain.BaseDirectory, "BatteryData");
@@ -136,13 +132,6 @@ internal sealed class TrayApp : ApplicationContext
             string connection = TrackpadDevice.Read(out level);
             string reading = level >= 0 ? level + "% (" + connection + ")" : "Battery unavailable";
             string remaining = estimate.Observe(level, connection, DateTime.UtcNow);
-            string timestamp = DateTimeOffset.Now.ToString("o");
-            try
-            {
-                Directory.CreateDirectory(DataFolder);
-                File.WriteAllText(Path.Combine(DataFolder, "status.txt"), reading + Environment.NewLine + timestamp + Environment.NewLine + remaining);
-            }
-            catch { }
             try
             {
                 dispatcher.BeginInvoke((Action)delegate
@@ -157,7 +146,7 @@ internal sealed class TrayApp : ApplicationContext
                     status.Text = "Magic Trackpad: " + reading;
                     updated.Text = string.Format(TrayText.Get("Checked","Last checked {0}"),DateTime.Now.ToString("t"));
                     runtime.Text = remaining;
-                    tray.Text = "Magic Trackpad: " + reading + "\n" + remaining;
+                    tray.Text = "Magic Trackpad: " + reading;
                     SetIcon(level);
                     tray.Visible = true;
                     // Keep the warning latched across disconnects and small charge fluctuations.
@@ -176,6 +165,8 @@ internal sealed class TrayApp : ApplicationContext
 
     void SetIcon(int level)
     {
+        if (level == iconLevel) return;
+
         using (var bitmap = BatteryArt.Tray(level, 64))
         {
             IntPtr native = bitmap.GetHicon();
@@ -185,6 +176,7 @@ internal sealed class TrayApp : ApplicationContext
             tray.Icon = next;
             if (currentIcon != null) currentIcon.Dispose();
             currentIcon = next;
+            iconLevel = level;
         }
     }
 

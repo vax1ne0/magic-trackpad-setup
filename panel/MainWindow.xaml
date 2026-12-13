@@ -49,6 +49,16 @@
                 <Setter Property="VerticalAlignment" Value="Center"/>
                 <Setter Property="Background" Value="Transparent"/>
             </Style>
+            <Style x:Key="SliderUndoButtonStyle" TargetType="Button" BasedOn="{StaticResource SubtleButtonStyle}">
+                <Setter Property="Width" Value="24"/>
+                <Setter Property="Height" Value="24"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="MinHeight" Value="0"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
         </Grid.Resources>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -98,7 +108,7 @@
                     </StackPanel>
                 </Border>
 
-                <local:SectionExpander x:Name="ClickSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
+                <local:SectionExpander x:Name="ClickSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
                         <Expander.Header>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -145,7 +155,7 @@
                     </StackPanel>
                     </local:SectionExpander>
 
-                <local:SectionExpander x:Name="GesturesSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Expanding="Section_Expanding">
+                <local:SectionExpander x:Name="GesturesSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -169,7 +179,7 @@
                     </StackPanel>
                 </local:SectionExpander>
 
-                <local:SectionExpander x:Name="LiftSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
+                <local:SectionExpander x:Name="LiftSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
                         <Expander.Header>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -199,7 +209,7 @@
                     </StackPanel>
                     </local:SectionExpander>
 
-                <local:SectionExpander x:Name="TouchSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Expanding="Section_Expanding">
+                <local:SectionExpander x:Name="TouchSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
                         <Expander.Header>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -241,7 +251,7 @@
                     </StackPanel>
                     </local:SectionExpander>
 
-                <local:SectionExpander x:Name="AppSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Expanding="Section_Expanding">
+                <local:SectionExpander x:Name="AppSection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -320,35 +330,67 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <StackPanel Spacing="2">
-                            <Slider x:Name="OverlayTransparency" Header="Transparency" Minimum="0" Maximum="90" StepFrequency="1" ValueChanged="OverlayAppearanceChanged"/>
+                            <Slider x:Name="OverlayTransparency" Header="Transparency" Minimum="0" Maximum="90" StepFrequency="1"/>
                             <TextBlock x:Name="TransparencyHelp" Text="Higher makes the keyboard more see-through." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
-                        <TextBlock x:Name="TransparencyValue" Grid.Column="1" VerticalAlignment="Center"/>
+                        <Grid Grid.Column="1" MinWidth="48" VerticalAlignment="Center">
+                            <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="24"/></Grid.RowDefinitions>
+                            <TextBlock x:Name="TransparencyValue" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Button x:Name="TransparencyUndo" Grid.Row="1" Style="{StaticResource SliderUndoButtonStyle}" Visibility="Collapsed">
+                                <FontIcon Glyph="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="13" RenderTransformOrigin="0.5,0.5">
+                                    <FontIcon.RenderTransform><ScaleTransform ScaleX="-1"/></FontIcon.RenderTransform>
+                                </FontIcon>
+                            </Button>
+                        </Grid>
                     </Grid>
                     <ToggleSwitch x:Name="FadeIdle" Header="Fade when idle" Toggled="FadeIdleChanged"/>
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <StackPanel Spacing="2">
-                            <Slider x:Name="IdleAmount" IsEnabled="{Binding IsOn, ElementName=FadeIdle}" Header="Idle dimming" Minimum="10" Maximum="95" StepFrequency="1" ValueChanged="IdleAppearanceChanged"/>
+                            <Slider x:Name="IdleAmount" IsEnabled="{Binding IsOn, ElementName=FadeIdle}" Header="Idle dimming" Minimum="10" Maximum="95" StepFrequency="1"/>
                             <TextBlock x:Name="IdleHelp" Text="Higher makes the keyboard more see-through when you're not using it" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
-                        <TextBlock x:Name="IdleAmountValue" Grid.Column="1" VerticalAlignment="Center"/>
+                        <Grid Grid.Column="1" MinWidth="48" VerticalAlignment="Center">
+                            <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="24"/></Grid.RowDefinitions>
+                            <TextBlock x:Name="IdleAmountValue" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Button x:Name="IdleAmountUndo" Grid.Row="1" Style="{StaticResource SliderUndoButtonStyle}" Visibility="Collapsed">
+                                <FontIcon Glyph="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="13" RenderTransformOrigin="0.5,0.5">
+                                    <FontIcon.RenderTransform><ScaleTransform ScaleX="-1"/></FontIcon.RenderTransform>
+                                </FontIcon>
+                            </Button>
+                        </Grid>
                     </Grid>
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <StackPanel Spacing="2">
-                            <Slider x:Name="IdleDuration" IsEnabled="{Binding IsOn, ElementName=FadeIdle}" Header="Fade duration" Minimum="200" Maximum="2000" StepFrequency="50" ValueChanged="IdleAppearanceChanged"/>
+                            <Slider x:Name="IdleDuration" IsEnabled="{Binding IsOn, ElementName=FadeIdle}" Header="Fade duration" Minimum="200" Maximum="2000" StepFrequency="50"/>
                             <TextBlock x:Name="DurationHelp" Text="Higher makes idle dimming take more time to work." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
-                        <TextBlock x:Name="IdleDurationValue" Grid.Column="1" VerticalAlignment="Center"/>
+                        <Grid Grid.Column="1" MinWidth="48" VerticalAlignment="Center">
+                            <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="24"/></Grid.RowDefinitions>
+                            <TextBlock x:Name="IdleDurationValue" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Button x:Name="IdleDurationUndo" Grid.Row="1" Style="{StaticResource SliderUndoButtonStyle}" Visibility="Collapsed">
+                                <FontIcon Glyph="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="13" RenderTransformOrigin="0.5,0.5">
+                                    <FontIcon.RenderTransform><ScaleTransform ScaleX="-1"/></FontIcon.RenderTransform>
+                                </FontIcon>
+                            </Button>
+                        </Grid>
                     </Grid>
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <StackPanel Spacing="2">
-                            <Slider x:Name="OverlayScale" Header="Scale" Minimum="50" Maximum="150" StepFrequency="1" ValueChanged="OverlayAppearanceChanged"/>
+                            <Slider x:Name="OverlayScale" Header="Scale" Minimum="50" Maximum="150" StepFrequency="1"/>
                             <TextBlock x:Name="ScaleHelp" Text="Higher makes the keyboard larger." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
-                        <TextBlock x:Name="ScaleValue" Grid.Column="1" VerticalAlignment="Center"/>
+                        <Grid Grid.Column="1" MinWidth="48" VerticalAlignment="Center">
+                            <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="24"/></Grid.RowDefinitions>
+                            <TextBlock x:Name="ScaleValue" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Button x:Name="ScaleUndo" Grid.Row="1" Style="{StaticResource SliderUndoButtonStyle}" Visibility="Collapsed">
+                                <FontIcon Glyph="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="13" RenderTransformOrigin="0.5,0.5">
+                                    <FontIcon.RenderTransform><ScaleTransform ScaleX="-1"/></FontIcon.RenderTransform>
+                                </FontIcon>
+                            </Button>
+                        </Grid>
                     </Grid>
                 </StackPanel>
             </Border>

@@ -71,6 +71,7 @@ namespace AmtPtpControlPanel.WinUI3
                 _document = null;
                 _strings = null;
                 _currentLanguage = "";
+                AvailableLanguages = Array.Empty<string>();
             }
         }
 

@@ -79,25 +79,6 @@ namespace AmtPtpControlPanel.WinUI3
             await UpdateBatteryAsync(showErrorOnFailure: false);
         }
 
-        private void Section_Expanding(Expander sender, ExpanderExpandingEventArgs args)
-        {
-            if (!new Windows.UI.ViewManagement.UISettings().AnimationsEnabled ||
-                sender.Content is not FrameworkElement body) return;
-            var transform = new TranslateTransform();
-            body.RenderTransform = transform;
-            var movement = new Microsoft.UI.Xaml.Media.Animation.DoubleAnimation {
-                From = -6, To = 0, Duration = TimeSpan.FromMilliseconds(155),
-                EasingFunction = new Microsoft.UI.Xaml.Media.Animation.CubicEase {
-                    EasingMode = Microsoft.UI.Xaml.Media.Animation.EasingMode.EaseOut
-                }, EnableDependentAnimation = true
-            };
-            var storyboard = new Microsoft.UI.Xaml.Media.Animation.Storyboard();
-            Microsoft.UI.Xaml.Media.Animation.Storyboard.SetTarget(movement, transform);
-            Microsoft.UI.Xaml.Media.Animation.Storyboard.SetTargetProperty(movement, "Y");
-            storyboard.Children.Add(movement);
-            storyboard.Begin();
-        }
-
         private bool syncingStartup = true;
         private void LoadStartupPreference()
         {
@@ -265,6 +246,7 @@ namespace AmtPtpControlPanel.WinUI3
             IdleDuration.Header = T("Input.IdleDuration", "Fade duration");
             DurationHelp.Text = T("Input.DurationHelp", "Higher makes idle dimming take more time to work.");
             OverlayScale.Header = T("Input.OverlayScale", "Scale");
+            LocalizeSliderUndo();
             ScaleHelp.Text = T("Input.ScaleHelp", "Higher makes the keyboard larger.");
             Practice.PlaceholderText = T("Input.Practice", "Try typing here");
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(GesturesSection, GestureTitle.Text);

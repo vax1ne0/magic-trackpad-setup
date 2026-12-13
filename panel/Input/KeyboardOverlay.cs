@@ -145,6 +145,30 @@ internal sealed class KeyboardOverlay : InputPopup
         transparencyPercent=percent;
         UpdateOpacity();
     }
+    public enum Preview { None, Active, IdleDimming, FadeDuration }
+    const int PreviewFadeTimer = 6;
+    Preview preview;
+    long previewFadeStarted;
+
+    public void SetPreview(Preview value)
+    {
+        if (preview == value) return;
+        KillTimer(handle, PreviewFadeTimer);
+        preview = value;
+        if (value == Preview.FadeDuration) StartPreviewFade();
+        UpdateOpacity();
+    }
+
+    void StartPreviewFade()
+    {
+        previewFadeStarted = Environment.TickCount64;
+        if (SetTimer(handle, PreviewFadeTimer, 16, 0) == 0)
+            previewFadeStarted -= fadeDurationMs;
+    }
+
+    double PreviewFadeProgress => Math.Clamp(
+        (Environment.TickCount64 - previewFadeStarted) / (double)fadeDurationMs, 0, 1);
+
     bool gestureDimmed;
     public void SetGestureDimmed(bool value)
     {
@@ -154,18 +178,31 @@ internal sealed class KeyboardOverlay : InputPopup
         UpdateOpacity();
     }
 
+    static double SmoothFade(double progress) => progress * progress * (3 - 2 * progress);
+
     void UpdateOpacity()
     {
         double opacity=255*(100-transparencyPercent)/100.0;
-        if(gestureDimmed)opacity*=0.45;
-        else if(fadeIdle && !positioning)opacity*=1-fadeProgress*idleFadePercent/100;
+        if (preview == Preview.IdleDimming) opacity *= 1 - idleFadePercent / 100.0;
+        else if (preview == Preview.FadeDuration)
+        {
+            double t = PreviewFadeProgress;
+            opacity *= 1 - SmoothFade(t) * idleFadePercent / 100;
+        }
+        else if (preview == Preview.None)
+        {
+            if (gestureDimmed) opacity *= 0.45;
+            else if (fadeIdle && !positioning) opacity *= 1 - fadeProgress * idleFadePercent / 100;
+        }
         SetLayeredWindowAttributes(handle,0,(byte)Math.Round(opacity),2);
     }
     public void SetIdleFade(bool enabled,int amount,int durationMs)
     {
         fadeIdle=enabled;
         idleFadePercent=amount;
+        bool replay = preview == Preview.FadeDuration && durationMs != fadeDurationMs && PreviewFadeProgress >= 1;
         fadeDurationMs=durationMs;
+        if (replay) StartPreviewFade();
         if(idle) SetFadeProgress(enabled && !positioning ? 1 : 0);
         UpdateOpacity();
     }
@@ -308,11 +345,18 @@ internal sealed class KeyboardOverlay : InputPopup
             }
             return 0;
         }
+        if (m==0x113 && a==PreviewFadeTimer)
+        {
+            if (preview != Preview.FadeDuration || PreviewFadeProgress >= 1)
+                KillTimer(w, PreviewFadeTimer);
+            UpdateOpacity();
+            return 0;
+        }
         if(m==0x113 && a==FadeTimer)
         {
             if(!idle || touching || positioning || !fadeIdle)return 0;
             double t=Math.Clamp((Environment.TickCount64-fadeStarted)/(double)fadeDurationMs,0,1);
-            fadeProgress=t*t*(3-2*t);
+            fadeProgress = SmoothFade(t);
             if(t>=1)KillTimer(w,FadeTimer);
             UpdateOpacity();
             return 0;

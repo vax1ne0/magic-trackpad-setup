@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -76,13 +77,17 @@ internal sealed class TouchInput : IDisposable
             }
             int h=(int)header, stride=Marshal.ReadInt32(memory,h), reports=Marshal.ReadInt32(memory,h+4);
             if(stride<112 || reports<1 || (long)stride*reports>size-h-8) return;
-            byte[] data=new byte[stride*reports]; Marshal.Copy(IntPtr.Add(memory,h+8),data,0,data.Length);
-            for(int offset=0;offset<data.Length;offset+=stride)
+            int reportBytes = stride * reports;
+            byte[] data = ArrayPool<byte>.Shared.Rent(reportBytes);
+            try
             {
-                if(data[offset]!=5) continue;
-
-                receive(data,offset);
+                Marshal.Copy(IntPtr.Add(memory, h + 8), data, 0, reportBytes);
+                for (int offset = 0; offset < reportBytes; offset += stride)
+                {
+                    if (data[offset] == 5) receive(data, offset);
+                }
             }
+            finally { ArrayPool<byte>.Shared.Return(data); }
         } finally { Marshal.FreeHGlobal(memory); }
     }
 

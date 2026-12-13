@@ -2,8 +2,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
-using Windows.UI.ViewManagement;
 using Microsoft.UI.Xaml.Media.Animation;
+using Windows.UI.ViewManagement;
 using Microsoft.UI.Xaml.Hosting;
 using System.Numerics;
 
@@ -14,42 +14,17 @@ public sealed class SectionExpander : Expander
     private ToggleButton? header;
     private Border? hoverBackground;
     private bool hovered;
+    private Border? collapseClip;
+    private Storyboard? collapseAnimation;
+    private static readonly TimeSpan CollapseDuration = TimeSpan.FromMilliseconds(180);
     private static readonly CornerRadius RowCornerRadius = new(7);
-
-    private Border? contentClip;
-    private Storyboard? closing;
-    private static readonly TimeSpan CloseDuration=TimeSpan.FromMilliseconds(200);
 
     public SectionExpander()
     {
         CornerRadius = RowCornerRadius;
-        Collapsed += OnCollapsed;
-        Expanding += (_,_) => StopClosing();
-        Unloaded += (_,_) => { StopClosing(); SetHover(false); };
-    }
-
-    private void StopClosing()
-    {
-        closing?.Stop();
-        closing=null;
-        contentClip?.ClearValue(HeightProperty);
-    }
-
-    private void OnCollapsed(Expander sender, ExpanderCollapsedEventArgs args)
-    {
-        if(contentClip is null || contentClip.ActualHeight<=0 || !new UISettings().AnimationsEnabled)return;
-        var motion=new DoubleAnimation {
-            From=contentClip.ActualHeight, To=0, Duration=CloseDuration,
-            EnableDependentAnimation=true,
-            EasingFunction=new QuadraticEase { EasingMode=EasingMode.EaseOut }
-        };
-        var storyboard=new Storyboard();
-        Storyboard.SetTarget(motion,contentClip);
-        Storyboard.SetTargetProperty(motion,"Height");
-        storyboard.Children.Add(motion);
-        // Hold zero until the next expansion so the last frame cannot jump back to Auto.
-        closing=storyboard;
-        storyboard.Begin();
+        Expanding += (_, _) => StopCollapse();
+        Collapsed += AnimateCollapse;
+        Unloaded += (_, _) => { StopCollapse(); SetHover(false); };
     }
 
     protected override void OnApplyTemplate()
@@ -65,9 +40,9 @@ public sealed class SectionExpander : Expander
             previousGrid.Children.Remove(hoverBackground);
         hoverBackground = null;
 
-        StopClosing();
+        StopCollapse();
+        collapseClip = null;
         base.OnApplyTemplate();
-        contentClip=GetTemplateChild("ExpanderContentClip") as Border;
         header = GetTemplateChild("ExpanderHeader") as ToggleButton;
         if (header == null) return;
         header.CornerRadius = RowCornerRadius;
@@ -75,6 +50,7 @@ public sealed class SectionExpander : Expander
         header.Padding = new Thickness(16, 8, 16, 8);
         if (VisualTreeHelper.GetParent(header) is Grid headerGrid)
         {
+            ConfigureCollapse(headerGrid);
             hoverBackground = new Border
             {
                 Background = new SolidColorBrush(Windows.UI.Color.FromArgb(13, 255, 255, 255)),
@@ -87,6 +63,49 @@ public sealed class SectionExpander : Expander
         }
         header.PointerEntered += OnHeaderEntered;
         header.PointerExited += OnHeaderExited;
+    }
+
+    private void ConfigureCollapse(Grid templateRoot)
+    {
+        if (ExpandDirection != ExpandDirection.Down || GetTemplateChild("ExpanderContentClip") is not Border clip) return;
+
+        var state = VisualStateManager.GetVisualStateGroups(templateRoot)
+            .SelectMany(group => group.States)
+            .FirstOrDefault(candidate => candidate.Name == "CollapseDown");
+        if (state?.Storyboard is not { } storyboard) return;
+
+        // Keep WinUI's final visibility change. Replace its content slide with
+        // a height animation so the neighboring rows move during the collapse.
+        var slide = storyboard.Children.OfType<DoubleAnimationUsingKeyFrames>()
+            .FirstOrDefault(animation => Storyboard.GetTargetName(animation) == "ExpanderContent");
+        if (slide == null) return;
+        storyboard.Children.Remove(slide);
+        collapseClip = clip;
+    }
+
+    private void AnimateCollapse(Expander sender, ExpanderCollapsedEventArgs args)
+    {
+        if (collapseClip is not { ActualHeight: > 0 } clip || !new UISettings().AnimationsEnabled) return;
+
+        var motion = new DoubleAnimation
+        {
+            From = clip.ActualHeight,
+            To = 0,
+            Duration = CollapseDuration,
+            EnableDependentAnimation = true,
+            EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+        };
+        Storyboard.SetTarget(motion, clip);
+        Storyboard.SetTargetProperty(motion, "Height");
+        collapseAnimation = new Storyboard();
+        collapseAnimation.Children.Add(motion);
+        collapseAnimation.Begin();
+    }
+
+    private void StopCollapse()
+    {
+        collapseAnimation?.Stop();
+        collapseAnimation = null;
     }
 
     private void OnHeaderEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args) => SetHover(true);

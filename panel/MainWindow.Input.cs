@@ -39,13 +39,7 @@ public sealed partial class MainWindow
 
     void InitializeInput()
     {
-        OverlayTransparency.Value=Math.Clamp(AppPreferences.ReadInt("OverlayTransparency",KeyboardOverlay.DefaultTransparency),0,90);
-        OverlayScale.Value=Math.Clamp(AppPreferences.ReadInt("OverlayScale",KeyboardOverlay.DefaultScale),50,150);
-        OverlayButton.IsChecked=AppPreferences.Enabled("FloatingKeyboard",true);
-        FadeIdle.IsOn=AppPreferences.Enabled("OverlayIdleFade",true);
-        IdleAmount.Value=Math.Clamp(AppPreferences.ReadInt("OverlayIdleAmount",KeyboardOverlay.DefaultIdleDimming),10,95);
-        IdleDuration.Value=Math.Clamp(AppPreferences.ReadInt("OverlayIdleDuration",KeyboardOverlay.DefaultFadeDurationMs),200,2000);
-        UpdateAppearanceLabels();
+        InitializeOverlaySettings();
         inputWindow=WindowNative.GetWindowHandle(this);
         KeyboardSwitch.IsOn=AppPreferences.Enabled("StickerEnabled",false);
         TapSwitch.IsChecked=AppPreferences.Enabled("StickerTap",false);
@@ -108,9 +102,15 @@ public sealed partial class MainWindow
         }
         syncingInput=false;
         UpdateReceiver();
-        Activated+=(_,_)=>{if(!surface.PointingOrScrolling)ResetInput(keepModeContact:true);};
+        Activated += (_, args) =>
+        {
+            if (args.WindowActivationState == WindowActivationState.Deactivated)
+                CompleteOverlayPreview();
+            if (!surface.PointingOrScrolling) ResetInput(keepModeContact: true);
+        };
         AppWindow.Closing+=(_,args)=>
         {
+            CompleteOverlayPreview();
             if((!surface.ModeEnabled && !surface.EdgeSliders) || exitingPanel)return;
             args.Cancel=true;
             if(surface.Positioning){surface.Positioning=false;ApplyInputMode();}
@@ -166,7 +166,6 @@ public sealed partial class MainWindow
     static string GestureActionLabel(string action)=>T("Gesture.Action."+action,action);
 
     bool KeyboardSelected => Pages.SelectedItem == KeyboardTab;
-    KeyboardOverlay? overlay;
     PointerParking? parking;
     bool deviceReady;
 
@@ -194,82 +193,6 @@ public sealed partial class MainWindow
         surface.Keyboard=false;
         surface.Positioning=false;
         ResetInput();
-        ApplyInputMode();
-    }
-
-    void UpdateAppearanceLabels()
-    {
-        TransparencyValue.Text=$"{OverlayTransparency.Value:0}%";
-        IdleAmountValue.Text=$"{IdleAmount.Value:0}%";
-        IdleDurationValue.Text=$"{IdleDuration.Value/1000:0.##} {T("Input.Seconds","s")}";
-        ScaleValue.Text=$"{OverlayScale.Value:0}%";
-    }
-
-    void OverlayAppearanceChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
-    {
-        if(syncingInput)return;
-        UpdateAppearanceLabels();
-        AppPreferences.Set(ReferenceEquals(sender,OverlayScale)?"OverlayScale":"OverlayTransparency",(int)e.NewValue);
-        overlay?.SetAppearance((int)OverlayScale.Value,(int)OverlayTransparency.Value);
-    }
-
-    void IdleAppearanceChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
-    {
-        if(syncingInput)return;
-        AppPreferences.Set(ReferenceEquals(sender,IdleAmount)?"OverlayIdleAmount":"OverlayIdleDuration",(int)e.NewValue);
-        UpdateAppearanceLabels();
-        ApplyIdleAppearance();
-    }
-
-    void ApplyIdleAppearance() => overlay?.SetIdleFade(FadeIdle.IsOn,(int)IdleAmount.Value,(int)IdleDuration.Value);
-
-    void FadeIdleChanged(object sender,RoutedEventArgs e)
-    {
-        if(syncingInput)return;
-        AppPreferences.Set("OverlayIdleFade",FadeIdle.IsOn);
-        ApplyIdleAppearance();
-    }
-
-    void CreateOverlay()
-    {
-        var display = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(AppWindow.Id, Microsoft.UI.Windowing.DisplayAreaFallback.Primary);
-        var dark = RootGrid.ActualTheme == ElementTheme.Dark;
-        var color = ((SolidColorBrush)Application.Current.Resources["AccentFillColorDefaultBrush"]).Color;
-        overlay = new KeyboardOverlay(surface.Keys, display.WorkArea, RootGrid.XamlRoot.RasterizationScale, dark,
-            (uint)(color.R | color.G << 8 | color.B << 16),(int)OverlayScale.Value,(int)OverlayTransparency.Value);
-        overlay.SetGestureDimmed(surface.PointingOrScrolling);
-        overlay.Highlight(surface.Hover,surface.ModifierContact);
-        overlay.SetTouching(surface.HasContacts);
-        ApplyIdleAppearance();
-    }
-
-    void ToggleOverlay(object sender, RoutedEventArgs e)
-    {
-        AppPreferences.Set("FloatingKeyboard",OverlayButton.IsChecked==true);
-        if (OverlayButton.IsChecked != true)
-        {
-            overlay?.Dispose();
-            overlay=null;
-            surface.Positioning=false;
-        }
-        ApplyInputMode();
-        UpdateReceiver();
-    }
-
-    void UpdateOverlayVisibility()
-    {
-        bool enabled=OverlayButton.IsChecked==true;
-        bool canPosition = (!surface.Keyboard || surface.Positioning) && KeyboardSelected && enabled;
-        PositionButton.Visibility = canPosition ? Visibility.Visible : Visibility.Collapsed;
-        PositionButton.IsChecked=surface.Positioning;
-        if(enabled && overlay==null && (surface.Positioning || (surface.Keyboard && deviceReady)))CreateOverlay();
-        overlay?.SetPositioning(surface.Positioning);
-        overlay?.SetVisible((surface.Keyboard && deviceReady) || surface.Positioning);
-    }
-
-    void PositionOverlay(object sender,RoutedEventArgs e)
-    {
-        surface.Positioning=PositionButton.IsChecked==true;
         ApplyInputMode();
     }
 
@@ -352,7 +275,11 @@ public sealed partial class MainWindow
         KeyboardPage.Visibility=KeyboardSelected?Visibility.Visible:Visibility.Collapsed;
         SettingsFooter.Visibility=!KeyboardSelected?Visibility.Visible:Visibility.Collapsed;
         ResetInput();
-        if(!syncingInput){UpdateOverlayVisibility();UpdateReceiver();}
+        if (!syncingInput)
+        {
+            if (KeyboardSelected || !CompleteOverlayPreview()) UpdateOverlayVisibility();
+            UpdateReceiver();
+        }
     }
     void ResetInput(bool keepModeContact=false)
     {

@@ -79,7 +79,15 @@ internal static class SetupCleanup
         using (var key = Registry.CurrentUser.OpenSubKey(name, true))
         {
             if (key == null) return;
-            foreach (string value in new[] { "Language", "IndependentRelease", "LowBatteryAlert" })
+            foreach (string value in new[]
+            {
+                "Language", "IndependentRelease", "LowBatteryAlert", "LastUpdateSummary",
+                "StickerEnabled", "StickerTap", "TwoFingerPointer", "EdgeSliders", "MediaGestures",
+                "FloatingKeyboard", "OverlayTransparency", "OverlayScale", "OverlayIdleFade",
+                "OverlayIdleAmount", "OverlayIdleDuration", "LocalUpdateInstallerFolder",
+                "FiveFingerTap", "FiveFingerUp", "FiveFingerDown", "FiveFingerLeft", "FiveFingerRight",
+                "FiveFingerPinchIn", "FiveFingerPinchOut"
+            })
                 key.DeleteValue(value, false);
         }
         DeleteEmptyKey(Registry.CurrentUser, name);
